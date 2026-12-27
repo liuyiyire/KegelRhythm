@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>南方智慧盆肌功能训练平台 · 南方人音乐辅助提肛练习</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="desktop-stage">
+    <main class="app-shell" id="appShell">
+      <!-- ==================== 1. 三级政务抬头（政策工程 / 信息化平台 / 具体业务模块） ==================== -->
+      <header class="gov-header">
+        <!-- Level 1: Policy Engineering -->
+        <div class="gov-tier-policy">
+          <span class="policy-name" id="hudTag">南方全民健康工程</span>
+          <div class="policy-right">
+            <span class="policy-meta" id="policyMeta">编号：NFJK-PD-002 · <em class="status-dot">●</em> 全区域试点推广中</span>
+            <div class="lang-switcher" id="langSwitcher" role="group" aria-label="语言切换">
+              <button class="lang-switch-btn is-active" data-lang="zh" type="button">中</button>
+              <button class="lang-switch-btn" data-lang="en" type="button">EN</button>
+              <button class="lang-switch-btn" data-lang="ja" type="button">日</button>
+              <button class="lang-switch-btn" data-lang="th" type="button">ไทย</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level 2: Informatization Platform -->
+        <div class="gov-tier-platform">
+          <div class="platform-brand">
+            <span class="gov-seal" id="govSeal" aria-hidden="true">南</span>
+            <div class="platform-titles">
+              <h1 class="platform-name" id="platformName">南方智慧盆肌功能训练平台</h1>
+              <div class="platform-version" id="platformVersion">V2.1（居民自主训练端） · 主管：南方全民健康工程建设办公室</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level 3: Specific Business Module & Orthogonal Action Bar -->
+        <nav class="gov-tier-module" aria-label="业务模块与功能导航">
+          <div class="module-breadcrumb">
+            <span class="module-label" id="moduleLabel">模块：</span>
+            <strong class="module-name" id="moduleName">南方人音乐辅助<em class="module-kegel-em">提肛</em>练习</strong>
+          </div>
+          <div class="gov-nav-actions">
+            <button class="gov-link-btn" id="btnSongs" type="button" title="选择训练配乐 / 导入音乐">选曲</button>
+            <span class="nav-div">|</span>
+            <button class="gov-link-btn" id="btnMode" type="button" title="切换自动跟练 / 按键打分">
+              <span id="modeBadge">跟练</span>
+            </button>
+            <span class="nav-div">|</span>
+            <button class="gov-link-btn" id="btnCamera" type="button" title="开启/关闭云端五官特效">五官</button>
+            <span class="nav-div">|</span>
+            <button class="gov-link-btn" id="btnMute" type="button" title="静音 / 开启声音">
+              <span id="iconSoundOn">有声</span>
+              <span id="iconSoundOff" class="hidden">静音</span>
+            </button>
+            <span class="nav-div">|</span>
+            <button class="gov-link-btn" id="btnPause" type="button" title="暂停 / 继续">
+              <span id="iconPause">暂停</span>
+              <span id="iconPlay" class="hidden">播放</span>
+            </button>
+            <span class="nav-div">|</span>
+            <button class="gov-link-btn gov-link-accent" id="btnProjectInfo" type="button" title="查看项目备案信息">备案</button>
+          </div>
+        </nav>
+      </header>
+
+      <!-- ==================== 2. 系统滚动通知栏（官方跑马灯） ==================== -->
+      <div class="gov-ticker" role="region" aria-label="系统滚动通知">
+        <span class="ticker-badge" id="tickerBadge">系统通知</span>
+        <div class="ticker-viewport">
+          <div class="ticker-track" id="tickerTrack">
+            <span class="ticker-item">【工作动态】我区音乐辅助提肛工作取得阶段性成果，广大居民参训热情持续高涨。</span>
+            <span class="ticker-item">【温馨提示】请广大居民结合自身实际情况，合理安排提肛时间。</span>
+            <span class="ticker-item">【重要通知】本年度个人提肛记录将于12月31日统一归档。</span>
+            <span class="ticker-item" aria-hidden="true">【工作动态】我区音乐辅助提肛工作取得阶段性成果，广大居民参训热情持续高涨。</span>
+            <span class="ticker-item" aria-hidden="true">【温馨提示】请广大居民结合自身实际情况，合理安排提肛时间。</span>
+            <span class="ticker-item" aria-hidden="true">【重要通知】本年度个人提肛记录将于12月31日统一归档。</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 3. 自主训练主画布舞台（保留天使彩虹莲花元素 + 无框原生字） ==================== -->
+      <section class="gov-stage" id="govStage">
+        <canvas id="gameCanvas" class="game-canvas" aria-label="南方人音乐辅助提肛练习主画布"></canvas>
+
+        <!-- Unboxed High-Impact Hero Title + Compact Telemetry -->
+        <div class="stage-top-overlay">
+          <h2 class="stage-hero-title" id="stageHeroTitle">
+            南方人音乐辅助<span class="hero-kegel">提肛</span>练习
+          </h2>
+          <div class="stage-telemetry">
+            <div class="telemetry-left">
+              <div class="stage-song-line">
+                <span class="song-name" id="hudSongTitle">黑白独白</span>
+                <span class="song-sep">·</span>
+                <span class="song-artist" id="hudSongArtist">极简钢琴 · 舒缓跟练</span>
+                <span class="song-sep">·</span>
+                <span class="song-diff"><span id="hudDiffLabel">难度：</span><strong id="hudDifficulty">中</strong></span>
+              </div>
+              <div class="progress-track" aria-label="曲目进度">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <div class="live-strip" id="liveStrip">
+                <span class="live-chip"><span id="hudHoldLabel">有效夹持</span> <strong id="hudHoldSec">0.0s</strong></span>
+                <span class="live-sep">·</span>
+                <span class="live-chip" id="hudModeChip">自动跟练</span>
+                <span class="live-chip hidden" id="hudScoreChip">· <span id="hudScoreLabel">得分</span> <strong id="hudScore">0</strong></span>
+              </div>
+            </div>
+
+            <div class="telemetry-right">
+              <div class="beat-stat"><span id="beatPrefix">超越全区</span> <strong id="beatPercent">0%</strong> <span id="beatSuffix">居民</span></div>
+              <div class="face-filter-bar" id="faceFilterBar">
+                <button class="sky-link" id="btnEnableSkyFace" type="button">[ 开启云端五官 ]</button>
+                <div class="sky-active-controls hidden" id="skyActiveControls">
+                  <button class="sky-link sky-link-stop" id="btnDisableSkyFace" type="button">[ 关闭镜头 ]</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ephemeral Status Notice -->
+        <div class="toast-msg hidden" id="toastMsg" role="status" aria-live="polite"></div>
+
+        <!-- Full-Stage Interactive Squeeze Touch Zone -->
+        <div class="touch-zone" id="touchZone" role="button" tabindex="0" aria-label="按住进行音乐辅助提肛夹紧"></div>
+
+        <!-- Raw Unboxed Floating Start Trigger -->
+        <button class="start-cta" id="btnStartCta" type="button" aria-label="开始提肛训练">
+          <span id="startCtaText">点此开始提肛</span>
+        </button>
+
+        <!-- Raw Floating Bottom Action Cue directly over clouds -->
+        <div class="stage-prompt">
+          <div class="prompt-main" id="promptMain">准备提肛</div>
+          <div class="prompt-blessing" id="promptBlessing">科学提肛 · 健康南方</div>
+          <div class="prompt-sub" id="promptSub">点击开始提肛 · 随莲花合拢「夹」盛开「放」</div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. 宣传标语横幅（5条官方标语自动轮播） ==================== -->
+      <div class="gov-slogan-bar" id="sloganBar" title="点击切换下一条宣传标语">
+        <span class="slogan-star" aria-hidden="true">★</span>
+        <span class="slogan-text" id="sloganText">健康南方，从我提起。</span>
+        <span class="slogan-star" aria-hidden="true">★</span>
+      </div>
+
+      <!-- ==================== 5. 政务状态与版权页脚 ==================== -->
+      <footer class="gov-footer">
+        <div class="footer-ops">
+          <span class="streak-text" id="streakPill">已连续参训打卡 0 天</span>
+          <div class="footer-links">
+            <button class="footer-link-btn" id="btnFooterInfo" type="button">[ 项目信息 ]</button>
+            <button class="footer-link-btn" id="btnRestart" type="button">[ 重新训练 ]</button>
+          </div>
+        </div>
+        <div class="footer-copyright" id="footerCopyright">
+          <div>南方智慧盆肌功能训练平台 © 2026</div>
+          <div>南方全民健康工程建设办公室 版权所有</div>
+        </div>
+      </footer>
+
+      <!-- ==================== MODALS（朴素直角政务表单弹窗） ==================== -->
+
+      <!-- Project Filing & Governance Info Modal -->
+      <section class="modal-backdrop hidden" id="infoModal" aria-hidden="true">
+        <div class="sheet-card info-card">
+          <div class="sheet-header">
+            <div>
+              <div class="dialog-eyebrow" id="infoEyebrow">南方全民健康工程 · 系统备案</div>
+              <h2 id="infoTitle">平台项目信息</h2>
+            </div>
+            <button class="close-btn" id="btnCloseInfo" type="button" aria-label="关闭">✕</button>
+          </div>
+
+          <div class="info-scroll">
+            <table class="gov-table" id="govInfoTable">
+              <thead>
+                <tr>
+                  <th>项目信息</th>
+                  <th>内容</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>所属工程</td><td>南方全民健康工程</td></tr>
+                <tr><td>平台名称</td><td>南方智慧盆肌功能训练平台</td></tr>
+                <tr><td>功能模块</td><td>南方人音乐辅助提肛练习</td></tr>
+                <tr><td>项目编号</td><td>NFJK-PD-002</td></tr>
+                <tr><td>主管单位</td><td>南方全民健康工程建设办公室</td></tr>
+                <tr><td>研发单位</td><td>南方盆底功能研究所</td></tr>
+                <tr><td>技术支持</td><td>南方口腔信息研究所</td></tr>
+                <tr><td>系统版本</td><td>V2.1（居民自主训练端）</td></tr>
+                <tr><td>运行状态</td><td><span class="status-tag">全区域试点推广中</span></td></tr>
+              </tbody>
+            </table>
+
+            <div class="info-block">
+              <div class="info-block-title" id="infoSloganHeading">官方宣传标语</div>
+              <ul class="slogan-list" id="infoSloganList">
+                <li>健康南方，从我提起。</li>
+                <li>人人参与，人人收获。</li>
+                <li>科学提肛，健康南方。</li>
+                <li>提高全民身体素质，从细微处做起。</li>
+                <li>让每一位南方人都能享受数字化健康服务。</li>
+              </ul>
+            </div>
+
+            <div class="info-block">
+              <div class="info-block-title" id="infoNoticeHeading">系统通知公告</div>
+              <ul class="notice-list" id="infoNoticeList">
+                <li>【工作动态】我区音乐辅助提肛工作取得阶段性成果，广大居民参训热情持续高涨。</li>
+                <li>【温馨提示】请广大居民结合自身实际情况，合理安排提肛时间。</li>
+                <li>【重要通知】本年度个人提肛记录将于12月31日统一归档。</li>
+              </ul>
+            </div>
+
+            <div class="info-copyright" id="infoCopyright">
+              南方智慧盆肌功能训练平台 © 2026<br />
+              南方全民健康工程建设办公室 版权所有
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Song Library & Custom Audio Modal -->
+      <section class="modal-backdrop hidden" id="songModal" aria-hidden="true">
+        <div class="sheet-card">
+          <div class="sheet-header">
+            <div>
+              <div class="dialog-eyebrow" id="songModalEyebrow">南方人音乐辅助提肛练习</div>
+              <h2 id="songModalTitle">训练配乐与节拍</h2>
+              <p id="songModalDesc">选择平台内置配乐，或导入本地音频自动生成训练节拍</p>
+            </div>
+            <button class="close-btn" id="btnCloseSongs" type="button" aria-label="关闭">✕</button>
+          </div>
+
+          <div class="song-list" id="songList"></div>
+
+          <div class="custom-import-box">
+            <div class="import-row">
+              <div>
+                <div class="import-title" id="importTitle">导入本地音乐 (MP3 / WAV / OGG)</div>
+                <div class="import-desc" id="importDesc">居民端本地解码，不上传服务器，按难度自动配拍</div>
+              </div>
+              <select id="importDifficulty" class="mono-select" aria-label="导入谱面难度">
+                <option value="易">难度：易</option>
+                <option value="中" selected>难度：中</option>
+                <option value="难">难度：难</option>
+              </select>
+            </div>
+            <label class="import-btn" for="audioFileInput">
+              <span id="importBtnLabel">选择音频文件并生成训练谱面</span>
+              <input type="file" id="audioFileInput" accept="audio/*" hidden />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section class="modal-backdrop hidden" id="pauseModal" aria-hidden="true">
+        <div class="dialog-card">
+          <div class="dialog-eyebrow" id="pauseEyebrow">南方智慧盆肌功能训练平台</div>
+          <h2 id="pauseTitle">自主训练已暂停</h2>
+          <p class="dialog-sub" id="pauseSub">【温馨提示】请广大居民结合自身实际情况，合理安排提肛时间。</p>
+          <div class="dialog-actions">
+            <button class="btn-primary" id="btnResume" type="button">继续训练</button>
+            <button class="btn-secondary" id="btnPauseRestart" type="button">重新开始本曲</button>
+            <button class="btn-ghost" id="btnPauseSongs" type="button">切换训练配乐</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Result Summary Modal -->
+      <section class="modal-backdrop hidden" id="resultModal" aria-hidden="true">
+        <div class="dialog-card result-card">
+          <div class="result-top">
+            <div>
+              <div class="dialog-eyebrow" id="resEyebrow">个人训练记录 · NFJK-PD-002</div>
+              <h2 id="resSongTitle">黑白独白</h2>
+              <p class="dialog-sub" id="resBeatText">本次训练超越全区 92% 参训居民</p>
+            </div>
+            <div class="grade-badge" id="resGrade">S</div>
+          </div>
+
+          <div class="result-grid">
+            <div class="stat-box">
+              <span class="stat-label" id="resLblSqueezes">有效提肛次数</span>
+              <strong class="stat-value" id="resSqueezes">0 次</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label" id="resLblHold">累计夹持时长</span>
+              <strong class="stat-value" id="resHoldSec">0.0 秒</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label" id="resLblAcc">节拍达标率</span>
+              <strong class="stat-value" id="resAccuracy">100%</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label" id="resLblCombo">最高连击数</span>
+              <strong class="stat-value" id="resMaxCombo">0</strong>
+            </div>
+          </div>
+
+          <div class="judge-breakdown">
+            <span><span id="resLblPerfect">精准</span> <strong id="resPerfect">0</strong></span>
+            <span><span id="resLblGood">良好</span> <strong id="resGood">0</strong></span>
+            <span><span id="resLblMiss">漏拍</span> <strong id="resMiss">0</strong></span>
+          </div>
+
+          <p class="archive-note" id="resArchiveNote">【重要通知】本年度个人提肛记录将于12月31日统一归档。</p>
+
+          <div class="dialog-actions">
+            <button class="btn-primary" id="btnPlayAgain" type="button">再练一遍</button>
+            <button class="btn-secondary" id="btnResultSongs" type="button">更换配乐</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

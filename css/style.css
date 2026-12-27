@@ -1,0 +1,1494 @@
+/* ==========================================================================
+   南方全民健康工程 · 南方智慧盆肌功能训练平台 V2.1（居民自主训练端）
+   业务模块：南方人音乐辅助提肛练习 | 项目编号：NFJK-PD-002
+   Orthogonal Chinese e-Government Portal Chrome + Unboxed Angelic Lotus Stage
+   ========================================================================== */
+
+:root {
+  --gov-blue: #0b4a99;
+  --gov-blue-dark: #07336e;
+  --gov-blue-light: #e8f0fa;
+  --gov-red: #c8161d;
+  --gov-red-dark: #990d12;
+  --gov-gold: #ffd84d;
+  --gov-border: #b8cbe3;
+  --gov-notice-bg: #fff9e6;
+  --gov-notice-border: #e0c88a;
+  --ink-main: #162a45;
+  --ink-muted: #4b617d;
+
+  --font-gov-serif: "Songti SC", "SimSun", "宋体", "STSong", serif;
+  --font-gov-kaiti: "STKaiti", "KaiTi", "楷体", "Songti SC", "SimSun", serif;
+  --font-gov-sans: "Microsoft YaHei", "PingFang SC", "SimSun", sans-serif;
+
+  --cobalt-wordart: #0e26e8;
+  --red-wordart: #dc0a0a;
+  --gold-wordart: #fff038;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #d6e1ee;
+  color: var(--ink-main);
+  font-family: var(--font-gov-sans);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Institutional pale blue-gray desktop stage */
+.desktop-stage {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #cfdced 0%, #dce6f2 65%, #c5d3e3 100%);
+}
+
+/* Orthogonal strict-rectangle resident training terminal (0px radius everywhere) */
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 450px;
+  max-height: 920px;
+  background: #f4f7fb;
+  overflow: hidden;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 36px rgba(10, 42, 86, 0.22);
+}
+
+@media (min-width: 520px) {
+  .app-shell {
+    height: min(95vh, 890px);
+    width: calc(min(95vh, 890px) * 0.49);
+    min-width: 390px;
+    max-width: 450px;
+    border: 1px solid #9ab4d4;
+  }
+}
+
+/* ==================== 1. 三级政务抬头 ==================== */
+.gov-header {
+  flex-shrink: 0;
+  z-index: 12;
+  background: var(--gov-blue);
+  color: #ffffff;
+  border-top: 3px solid var(--gov-red);
+}
+
+/* Tier 1: Policy Engineering eyebrow */
+.gov-tier-policy {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  background: var(--gov-blue-dark);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 10.5px;
+  line-height: 1.3;
+}
+
+.policy-name {
+  font-family: var(--font-gov-serif);
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ffe88c;
+  white-space: nowrap;
+}
+
+.policy-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.policy-meta {
+  color: #cfe0f7;
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 232, 140, 0.72);
+  background: rgba(4, 24, 58, 0.45);
+  position: relative;
+  z-index: 25;
+}
+
+.lang-switch-btn {
+  flex-shrink: 0;
+  border: none;
+  border-right: 1px solid rgba(255, 232, 140, 0.42);
+  border-radius: 0;
+  background: transparent;
+  color: #fff6cc;
+  font-family: "Times New Roman", "SimSun", "Yu Gothic", "Leelawadee UI", serif;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 0 4px;
+  line-height: 15px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.lang-switch-btn:last-child {
+  border-right: none;
+}
+
+.lang-switch-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.lang-switch-btn.is-active {
+  background: var(--gov-red);
+  color: #fff6cc;
+}
+
+.status-dot {
+  font-style: normal;
+  color: #5cf28c;
+}
+
+/* Tier 2: Informatization Platform masthead */
+.gov-tier-platform {
+  padding: 6px 10px;
+  background: linear-gradient(180deg, #0e54ad 0%, #093e85 100%);
+  border-bottom: 1px solid #062b5e;
+}
+
+.platform-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gov-seal {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  background: var(--gov-red);
+  border: 1.5px solid var(--gov-gold);
+  color: var(--gov-gold);
+  font-family: var(--font-gov-serif);
+  font-size: 16px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.platform-titles {
+  min-width: 0;
+  flex: 1;
+}
+
+.platform-name {
+  font-family: var(--font-gov-serif);
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  line-height: 1.15;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 18, 48, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.platform-version {
+  font-size: 10px;
+  color: #d4e6fc;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tier 3: Business Module & Orthogonal Nav Bar */
+.gov-tier-module {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--gov-blue-light);
+  border-bottom: 1px solid var(--gov-border);
+  color: var(--ink-main);
+}
+
+.module-breadcrumb {
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.module-label {
+  color: var(--ink-muted);
+}
+
+.module-name {
+  color: var(--gov-blue-dark);
+  font-weight: 800;
+}
+
+.module-kegel-em {
+  font-style: normal;
+  color: var(--gov-red);
+  font-weight: 900;
+}
+
+.gov-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.gov-link-btn {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--gov-blue-dark);
+  font-family: var(--font-gov-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 1px 2px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.gov-link-btn:hover {
+  color: var(--gov-red);
+  text-decoration: underline;
+}
+
+.gov-link-btn.is-on,
+.gov-link-accent {
+  color: var(--gov-red);
+}
+
+.nav-div {
+  color: #9cb3cf;
+  font-size: 10px;
+}
+
+/* ==================== 2. 系统滚动通知栏 ==================== */
+.gov-ticker {
+  flex-shrink: 0;
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  height: 24px;
+  background: var(--gov-notice-bg);
+  border-bottom: 1px solid var(--gov-notice-border);
+  overflow: hidden;
+}
+
+.ticker-badge {
+  flex-shrink: 0;
+  height: 100%;
+  padding: 0 7px;
+  background: var(--gov-red);
+  color: #fffbe6;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ticker-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.ticker-track {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  will-change: transform;
+  animation: govMarquee 28s linear infinite;
+}
+
+.ticker-viewport:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-item {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b3800;
+  padding: 0 22px;
+}
+
+@keyframes govMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==================== 3. 自主训练主画布舞台 ==================== */
+.gov-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  background: #8cc4f6;
+}
+
+.game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.touch-zone {
+  position: absolute;
+  top: 94px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Unboxed high-impact hero title + telemetry over pure sunlit sky */
+.stage-top-overlay {
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  right: 10px;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.stage-hero-title {
+  text-align: center;
+  font-family: var(--font-gov-kaiti);
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 1.5px;
+  color: var(--cobalt-wordart);
+  -webkit-text-stroke: 4px #ffffff;
+  paint-order: stroke fill;
+  text-shadow: 1px 3px 7px rgba(0, 28, 108, 0.42);
+  white-space: nowrap;
+}
+
+.hero-kegel {
+  display: inline-block;
+  font-size: 32px;
+  letter-spacing: 2px;
+  margin: 0 2px;
+  color: var(--red-wordart);
+  -webkit-text-stroke: 4.8px var(--gold-wordart);
+  paint-order: stroke fill;
+  text-shadow: 2px 3px 8px rgba(42, 12, 0, 0.5);
+  vertical-align: -2px;
+}
+
+.stage-telemetry {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.telemetry-left {
+  min-width: 0;
+  flex: 1;
+}
+
+.telemetry-right {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  pointer-events: auto;
+}
+
+.stage-song-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-gov-serif);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--cobalt-wordart);
+  -webkit-text-stroke: 2.2px #ffffff;
+  paint-order: stroke fill;
+  margin-bottom: 3px;
+}
+
+.song-diff strong {
+  color: var(--red-wordart);
+  -webkit-text-stroke: 2.2px var(--gold-wordart);
+  paint-order: stroke fill;
+}
+
+.progress-track {
+  width: 100%;
+  max-width: 180px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 0;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #0b4a99 0%, #c8161d 55%, #ffd84d 100%);
+  border-radius: 0;
+  transition: width 0.1s linear;
+}
+
+.live-strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.live-chip,
+.live-sep {
+  font-family: var(--font-gov-serif);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--cobalt-wordart);
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.94);
+  paint-order: stroke fill;
+}
+
+.live-chip strong {
+  color: var(--red-wordart);
+  -webkit-text-stroke: 2px var(--gold-wordart);
+  paint-order: stroke fill;
+}
+
+.beat-stat {
+  font-family: var(--font-gov-kaiti);
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--cobalt-wordart);
+  -webkit-text-stroke: 2.5px #ffffff;
+  paint-order: stroke fill;
+}
+
+.beat-stat strong {
+  color: var(--red-wordart);
+  -webkit-text-stroke: 2.5px var(--gold-wordart);
+  paint-order: stroke fill;
+  font-size: 15px;
+}
+
+.face-filter-bar {
+  display: flex;
+  align-items: center;
+}
+
+.sky-link {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--cobalt-wordart);
+  font-family: var(--font-gov-kaiti);
+  font-size: 12.5px;
+  font-weight: 900;
+  -webkit-text-stroke: 2.4px #ffffff;
+  paint-order: stroke fill;
+  cursor: pointer;
+}
+
+.sky-link:hover,
+.sky-link-stop {
+  color: var(--red-wordart);
+  -webkit-text-stroke: 2.4px var(--gold-wordart);
+}
+
+/* Ephemeral raw rectangular notice */
+.toast-msg {
+  position: absolute;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  max-width: 90%;
+  padding: 4px 10px;
+  border-radius: 0;
+  background: rgba(255, 252, 235, 0.96);
+  border: 1px solid var(--gov-red);
+  color: var(--gov-red-dark);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Raw unboxed floating calligraphy Start Trigger (NO rounded pill!) */
+.start-cta {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  z-index: 8;
+  padding: 4px 10px;
+  white-space: nowrap;
+  border-radius: 0;
+  border: none;
+  background: transparent;
+  color: var(--red-wordart);
+  font-family: var(--font-gov-kaiti);
+  font-size: 31px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  cursor: pointer;
+  -webkit-text-stroke: 5px var(--gold-wordart);
+  paint-order: stroke fill;
+  text-shadow: 0 3px 10px rgba(24, 14, 0, 0.55);
+  animation: wordArtFloat 2.4s ease-in-out infinite;
+}
+
+@keyframes wordArtFloat {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -54%) scale(1.06);
+  }
+}
+
+/* Raw floating action cue over the sparkling clouds (enlarged & lifted closer to lotus) */
+.stage-prompt {
+  position: absolute;
+  bottom: 46px;
+  left: 10px;
+  right: 10px;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.prompt-main {
+  font-family: var(--font-gov-kaiti);
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  line-height: 1.02;
+  color: var(--red-wordart);
+  -webkit-text-stroke: 5.6px var(--gold-wordart);
+  paint-order: stroke fill;
+  text-shadow: 2px 4px 9px rgba(16, 20, 48, 0.6);
+  transition: transform 0.14s ease;
+}
+
+.prompt-main.is-active {
+  color: #ff1200;
+  transform: scale(1.08);
+}
+
+.prompt-blessing {
+  font-family: var(--font-gov-kaiti);
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1.18;
+  margin-top: 3px;
+  color: var(--red-wordart);
+  -webkit-text-stroke: 3.2px var(--gold-wordart);
+  paint-order: stroke fill;
+  text-shadow: 1px 2px 5px rgba(12, 18, 42, 0.52);
+}
+
+.prompt-sub {
+  font-family: var(--font-gov-serif);
+  font-size: 12px;
+  color: var(--cobalt-wordart);
+  font-weight: 800;
+  margin-top: 2px;
+  -webkit-text-stroke: 2.2px #ffffff;
+  paint-order: stroke fill;
+  text-shadow: 0 1px 3px rgba(0, 26, 92, 0.32);
+}
+
+/* ==================== 4. 宣传标语横幅（官方大红标语栏） ==================== */
+.gov-slogan-bar {
+  flex-shrink: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--gov-red);
+  border-top: 1px solid #f2cc52;
+  border-bottom: 1px solid var(--gov-red-dark);
+  color: #fff6c2;
+  font-family: var(--font-gov-serif);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.slogan-star {
+  color: var(--gov-gold);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.slogan-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==================== 5. 政务状态与版权页脚 ==================== */
+.gov-footer {
+  flex-shrink: 0;
+  z-index: 10;
+  background: #edf3fa;
+  border-top: 1px solid var(--gov-border);
+  padding: 5px 10px max(6px, env(safe-area-inset-bottom));
+  color: var(--ink-main);
+}
+
+.footer-ops {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px dashed #c2d4e8;
+  margin-bottom: 4px;
+}
+
+.streak-text {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gov-blue-dark);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-link-btn {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--gov-blue);
+  font-family: var(--font-gov-sans);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.footer-link-btn:hover {
+  color: var(--gov-red);
+  text-decoration: underline;
+}
+
+.footer-copyright {
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+/* ==================== MODALS（直角政务公文/表格弹窗） ==================== */
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: rgba(7, 36, 78, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.sheet-card,
+.dialog-card {
+  width: 100%;
+  max-width: 368px;
+  background: #f9fbfe;
+  border: 2px solid var(--gov-blue);
+  border-top: 4px solid var(--gov-red);
+  border-radius: 0;
+  padding: 16px;
+  box-shadow: 5px 5px 0 rgba(7, 36, 78, 0.32);
+  color: var(--ink-main);
+}
+
+.sheet-card {
+  max-height: 86%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  border-bottom: 1px solid var(--gov-border);
+  padding-bottom: 8px;
+}
+
+.sheet-header h2,
+.dialog-card h2 {
+  font-family: var(--font-gov-serif);
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--gov-blue-dark);
+}
+
+.sheet-header p,
+.dialog-sub {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 3px;
+  line-height: 1.45;
+}
+
+.dialog-eyebrow {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--gov-red);
+  margin-bottom: 2px;
+}
+
+.close-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 0;
+  border: 1px solid var(--gov-blue);
+  background: #ffffff;
+  color: var(--gov-blue);
+  font-weight: 900;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.close-btn:hover {
+  background: var(--gov-blue);
+  color: #ffffff;
+}
+
+/* Official Filing Table inside Info Modal */
+.info-scroll {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 2px;
+}
+
+.gov-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  background: #ffffff;
+}
+
+.gov-table th,
+.gov-table td {
+  border: 1px solid var(--gov-border);
+  padding: 5px 8px;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.gov-table th {
+  background: var(--gov-blue-light);
+  color: var(--gov-blue-dark);
+  font-weight: 800;
+}
+
+.gov-table td:first-child {
+  width: 78px;
+  background: #f5f8fc;
+  color: var(--ink-muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-tag {
+  color: #0b7a3e;
+  font-weight: 800;
+}
+
+.info-block {
+  border: 1px solid var(--gov-border);
+  background: #ffffff;
+  padding: 8px 10px;
+}
+
+.info-block-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--gov-blue-dark);
+  border-left: 3px solid var(--gov-red);
+  padding-left: 6px;
+  margin-bottom: 5px;
+}
+
+.slogan-list,
+.notice-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--ink-main);
+}
+
+.slogan-list li::before {
+  content: "· ";
+  color: var(--gov-red);
+  font-weight: 900;
+}
+
+.info-copyright {
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  padding-top: 4px;
+}
+
+/* Song list */
+.song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.song-item {
+  width: 100%;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid var(--gov-border);
+  border-radius: 0;
+  padding: 9px 11px;
+  color: var(--ink-main);
+  cursor: pointer;
+}
+
+.song-item:hover {
+  background: var(--gov-blue-light);
+  border-color: var(--gov-blue);
+}
+
+.song-item.active {
+  background: #fff7f7;
+  border: 2px solid var(--gov-red);
+}
+
+.song-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3px;
+}
+
+.song-item-title {
+  font-family: var(--font-gov-serif);
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--gov-blue-dark);
+}
+
+.song-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.diff-chip {
+  padding: 1px 5px;
+  border-radius: 0;
+  border: 1px solid var(--gov-red);
+  background: #fff8dc;
+  color: var(--gov-red);
+  font-weight: 800;
+}
+
+.song-item-desc {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+/* Custom audio import */
+.custom-import-box {
+  border-top: 1px solid var(--gov-border);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.import-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.import-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-main);
+}
+
+.import-desc {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.mono-select {
+  background: #ffffff;
+  color: var(--ink-main);
+  border: 1px solid var(--gov-blue);
+  border-radius: 0;
+  padding: 4px 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  outline: none;
+}
+
+.import-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 0;
+  border: 1px dashed var(--gov-blue);
+  background: #ffffff;
+  color: var(--gov-blue);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.import-btn:hover {
+  background: var(--gov-blue-light);
+}
+
+/* Dialog actions — sharp-cornered orthogonal buttons */
+.dialog-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-ghost {
+  width: 100%;
+  padding: 8px 14px;
+  border-radius: 0;
+  font-family: var(--font-gov-serif);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--gov-red);
+  border: 1px solid var(--gov-red-dark);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--gov-red-dark);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--gov-blue-dark);
+  border: 1px solid var(--gov-blue);
+}
+
+.btn-secondary:hover {
+  background: var(--gov-blue-light);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: none;
+  color: var(--ink-muted);
+  text-decoration: underline;
+  font-size: 13px;
+}
+
+.result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.grade-badge {
+  width: 50px;
+  height: 50px;
+  border-radius: 0;
+  background: var(--gov-red);
+  border: 2px solid var(--gov-gold);
+  color: var(--gov-gold);
+  font-family: var(--font-gov-serif);
+  font-size: 28px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.stat-box {
+  background: #ffffff;
+  border: 1px solid var(--gov-border);
+  border-radius: 0;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-label {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.stat-value {
+  font-family: var(--font-gov-serif);
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--gov-red);
+}
+
+.judge-breakdown {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 0;
+  background: #ffffff;
+  border: 1px solid var(--gov-border);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-main);
+}
+
+.judge-breakdown strong {
+  color: var(--gov-red);
+  margin-left: 4px;
+}
+
+.archive-note {
+  margin-top: 8px;
+  padding: 5px 8px;
+  background: var(--gov-notice-bg);
+  border: 1px solid var(--gov-notice-border);
+  color: #6b3800;
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+/* ==================== CLAMP PURE-WHITE & SOFT IRIDESCENT RAINBOW GLOW (85% PEAK) ==================== */
+.gov-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  opacity: var(--glow-level, 0);
+  background:
+    radial-gradient(
+      circle at 50% 62%,
+      rgba(255, 255, 255, 0.29) 0%,
+      rgba(204, 245, 255, 0.14) 28%,
+      rgba(255, 212, 246, 0.12) 50%,
+      rgba(210, 255, 228, 0.10) 72%,
+      rgba(255, 255, 255, 0.20) 100%
+    );
+  box-shadow:
+    inset 0 0 34px rgba(255, 255, 255, 0.55),
+    inset 0 0 64px rgba(196, 232, 255, 0.30);
+}
+
+.gov-stage.is-clamping-glow::after {
+  animation: holyStageGlow 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes holyStageGlow {
+  0% {
+    filter: brightness(1) hue-rotate(-5deg);
+  }
+  100% {
+    filter: brightness(1.06) hue-rotate(7deg);
+  }
+}
+
+/* ==========================================================================
+   INTENTIONAL AUTHENTIC CHINESE GOV-SITE FOREIGN VERSION LAYOUT BUGS
+   Applies to English (lang-en), Japanese (lang-ja), and Thai (lang-th)!
+   ========================================================================== */
+
+body.lang-buggy {
+  font-family: "Times New Roman", "SimSun", serif;
+}
+
+body.lang-ja {
+  font-family: "MS PGothic", "Yu Gothic", "SimSun", serif;
+}
+
+body.lang-th {
+  font-family: "Leelawadee UI", "Tahoma", "SimSun", sans-serif;
+}
+
+/* Bug 1: Policy eyebrow overflows & collides while keeping language switcher clickable */
+body.lang-buggy .gov-tier-policy {
+  padding: 3px 5px;
+  gap: 3px;
+}
+
+body.lang-buggy .policy-name {
+  font-family: "Times New Roman", "MS Mincho", "Tahoma", serif;
+  font-size: 9.5px;
+  letter-spacing: -0.2px;
+  max-width: 118px;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+body.lang-buggy .policy-meta {
+  font-family: "SimSun", monospace;
+  font-size: 9px;
+  max-width: 112px;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+/* Bug 2: Oversized platform header wraps unevenly, seal drifts top */
+body.lang-buggy .platform-brand {
+  align-items: flex-start;
+  gap: 6px;
+}
+
+body.lang-buggy .gov-seal {
+  font-family: "Times New Roman", serif;
+  font-size: 11px;
+  letter-spacing: -0.5px;
+  margin-top: 2px;
+}
+
+body.lang-buggy .platform-name {
+  font-size: 14.5px;
+  letter-spacing: 0;
+  line-height: 1.06;
+  white-space: normal;
+  word-spacing: 2px;
+}
+
+body.lang-th .platform-name {
+  font-size: 14px;
+  line-height: 1.15;
+}
+
+body.lang-buggy .platform-version {
+  font-family: Arial, "SimSun", "Tahoma", sans-serif;
+  font-size: 9px;
+  line-height: 1.15;
+  white-space: normal;
+  margin-top: 2px;
+}
+
+/* Bug 3: Tier 3 Module & Nav bar classic Chinese-width collision & crooked wrap */
+body.lang-buggy .gov-tier-module {
+  align-items: flex-start;
+  padding: 3px 6px;
+  gap: 4px;
+  overflow: hidden;
+}
+
+body.lang-buggy .module-breadcrumb {
+  flex: 0 0 43%;
+  white-space: normal;
+  line-height: 1.08;
+  font-size: 10px;
+  word-break: break-all;
+}
+
+body.lang-buggy .gov-nav-actions {
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px 3px;
+  line-height: 1.08;
+}
+
+body.lang-buggy .gov-link-btn {
+  font-size: 10.5px;
+  padding: 0 1px;
+}
+
+/* Bug 4: Ticker badge keeps narrow Chinese height/padding, text slightly oversized */
+body.lang-buggy .ticker-badge {
+  font-size: 9px;
+  padding: 0 4px;
+  letter-spacing: -0.3px;
+}
+
+body.lang-buggy .ticker-item {
+  font-size: 12px;
+}
+
+/* Bug 5: Sky Hero Title wraps lopsidedly with giant mismatched Kegel word */
+body.lang-buggy .stage-top-overlay {
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  gap: 1px;
+}
+
+body.lang-buggy .stage-hero-title {
+  font-size: 19px;
+  line-height: 0.96;
+  letter-spacing: 0px;
+  white-space: normal;
+  text-align: left;
+  padding-left: 4px;
+}
+
+body.lang-th .stage-hero-title {
+  font-size: 18px;
+  line-height: 1.12;
+}
+
+body.lang-buggy .hero-kegel {
+  font-family: Impact, "Arial Black", "MS PGothic", "Leelawadee UI", serif;
+  font-size: 27px;
+  letter-spacing: 0.5px;
+  margin: 0 3px;
+  vertical-align: -1px;
+}
+
+/* Bug 6: Left & right telemetry crowd and slightly bump each other */
+body.lang-buggy .stage-telemetry {
+  gap: 2px;
+  margin-top: -1px;
+}
+
+body.lang-buggy .stage-song-line {
+  font-size: 10.5px;
+  white-space: normal;
+  line-height: 1.08;
+  max-width: 242px;
+}
+
+body.lang-buggy .live-chip,
+body.lang-buggy .live-sep {
+  font-size: 10.5px;
+}
+
+body.lang-buggy .beat-stat {
+  font-size: 11px;
+  text-align: right;
+  line-height: 1.08;
+  max-width: 138px;
+}
+
+body.lang-buggy .sky-link {
+  font-size: 10px;
+  white-space: nowrap;
+  margin-right: -3px;
+}
+
+/* Bug 7: Oversized Start CTA wraps unevenly & drifts slightly off-center */
+body.lang-buggy .start-cta {
+  left: 52%;
+  top: 47%;
+  font-size: 23px;
+  letter-spacing: 0.8px;
+  line-height: 0.98;
+  white-space: normal;
+  max-width: 340px;
+  text-align: center;
+  -webkit-text-stroke: 3.8px var(--gold-wordart);
+}
+
+/* Bug 8: Bottom giant prompt wraps tightly onto 2 slightly overlapping lines */
+body.lang-buggy .prompt-main {
+  font-size: 33px;
+  letter-spacing: 0.5px;
+  line-height: 0.92;
+  text-align: center;
+  -webkit-text-stroke: 4.2px var(--gold-wordart);
+}
+
+body.lang-th .prompt-main {
+  line-height: 1.08;
+}
+
+body.lang-buggy .prompt-blessing {
+  font-size: 14.5px;
+  letter-spacing: 0.3px;
+  margin-top: 2px;
+  text-align: center;
+  -webkit-text-stroke: 2.5px var(--gold-wordart);
+}
+
+body.lang-buggy .prompt-sub {
+  font-size: 10px;
+  line-height: 1.12;
+  text-align: center;
+}
+
+/* Bug 9: Red slogan bar clips long foreign slogans hard at the right edge (no ellipsis!) */
+body.lang-buggy .gov-slogan-bar {
+  justify-content: flex-start;
+  padding: 4px 6px;
+  font-size: 12.5px;
+  letter-spacing: 0;
+  text-overflow: clip;
+}
+
+body.lang-buggy .slogan-text {
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+/* Bug 10: Footer controls squish and wrap awkwardly mid-bracket */
+body.lang-buggy .footer-ops {
+  align-items: flex-start;
+  gap: 4px;
+}
+
+body.lang-buggy .streak-text {
+  font-size: 10px;
+  line-height: 1.15;
+}
+
+body.lang-buggy .footer-links {
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 178px;
+}
+
+body.lang-buggy .footer-link-btn {
+  font-size: 10.5px;
+  line-height: 1.12;
+  word-break: break-all;
+}
+
+body.lang-buggy .footer-copyright {
+  font-size: 9px;
+  line-height: 1.25;
+}
+
+/* Bug 11: Iconic Chinese gov-site fixed-70px table first column with word-break: break-all! */
+body.lang-buggy .gov-table {
+  font-size: 11px;
+  table-layout: fixed;
+}
+
+body.lang-buggy .gov-table td:first-child,
+body.lang-buggy .gov-table th:first-child {
+  width: 70px;
+  white-space: normal;
+  word-break: break-all;
+  line-height: 1.12;
+  padding: 4px 5px;
+}
+
+body.lang-buggy .gov-table td:last-child {
+  word-break: break-word;
+  line-height: 1.2;
+}
+
+body.lang-buggy .btn-primary,
+body.lang-buggy .btn-secondary {
+  font-size: 13px;
+  letter-spacing: 0.2px;
+  padding: 7px 6px;
+}
+

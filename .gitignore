@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+node_modules/
+# Exclude unused prototype background drafts to keep Pages fast
+assets/lotus-pond-bg.png
+assets/angel-rainbow-bg.png
+assets/lotus.png

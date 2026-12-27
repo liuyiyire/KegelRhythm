@@ -1,0 +1,179 @@
+{
+  "bpm": 103,
+  "phaseOffsetSec": 0.388,
+  "durationSec": 60.03,
+  "noteCount": 19,
+  "notes": [
+    {
+      "id": "n_0",
+      "type": "hold",
+      "label": "夹",
+      "startTime": 2.76,
+      "duration": 1.748,
+      "endTime": 4.508,
+      "section": "主歌夹持"
+    },
+    {
+      "id": "n_1",
+      "type": "tap",
+      "label": "收",
+      "startTime": 5.66,
+      "duration": 0.36,
+      "endTime": 6.02,
+      "section": "鼓点快收"
+    },
+    {
+      "id": "n_2",
+      "type": "tap",
+      "label": "收",
+      "startTime": 6.24,
+      "duration": 0.36,
+      "endTime": 6.6,
+      "section": "鼓点快收"
+    },
+    {
+      "id": "n_3",
+      "type": "hold",
+      "label": "夹",
+      "startTime": 7.96,
+      "duration": 1.748,
+      "endTime": 9.708,
+      "section": "主歌夹持"
+    },
+    {
+      "id": "n_4",
+      "type": "hold",
+      "label": "夹",
+      "startTime": 10.86,
+      "duration": 1.748,
+      "endTime": 12.608,
+      "section": "主歌夹持"
+    },
+    {
+      "id": "n_5",
+      "type": "tap",
+      "label": "收",
+      "startTime": 13.74,
+      "duration": 0.36,
+      "endTime": 14.1,
+      "section": "鼓点快收"
+    },
+    {
+      "id": "n_6",
+      "type": "tap",
+      "label": "收",
+      "startTime": 14.32,
+      "duration": 0.36,
+      "endTime": 14.68,
+      "section": "鼓点快收"
+    },
+    {
+      "id": "n_7",
+      "type": "hold",
+      "label": "夹",
+      "startTime": 16.12,
+      "duration": 1.748,
+      "endTime": 17.868,
+      "section": "主歌夹持"
+    },
+    {
+      "id": "n_8",
+      "type": "hold",
+      "label": "夹",
+      "startTime": 19.06,
+      "duration": 2.33,
+      "endTime": 21.39,
+      "section": "副歌长夹"
+    },
+    {
+      "id": "n_9",
+      "type": "hold",
+      "label": "夹",
+      "startTime": 22.54,
+      "duration": 2.33,
+      "endTime": 24.87,
+      "section": "副歌长夹"
+    },
+    {
+      "id": "n_10",
+      "type": "hold",
+      "label": "夹",
+      "startTime": 26.0,
+      "duration": 2.33,
+      "endTime": 28.33,
+      "section": "副歌长夹"
+    },
+    {
+      "id": "n_11",
+      "type": "hold",
+      "label": "夹",
+      "startTime": 29.48,
+      "duration": 2.33,
+      "endTime": 31.81,
+      "section": "副歌长夹"
+    },
+    {
+      "id": "n_12",
+      "type": "hold",
+      "label": "夹",
+      "startTime": 33.0,
+      "duration": 2.33,
+      "endTime": 35.33,
+      "section": "副歌长夹"
+    },
+    {
+      "id": "n_13",
+      "type": "hold",
+      "label": "夹",
+      "startTime": 36.52,
+      "duration": 2.33,
+      "endTime": 38.85,
+      "section": "副歌长夹"
+    },
+    {
+      "id": "n_14",
+      "type": "hold",
+      "label": "夹",
+      "startTime": 40.0,
+      "duration": 2.33,
+      "endTime": 42.33,
+      "section": "副歌长夹"
+    },
+    {
+      "id": "n_15",
+      "type": "hold",
+      "label": "夹",
+      "startTime": 43.5,
+      "duration": 2.33,
+      "endTime": 45.83,
+      "section": "副歌长夹"
+    },
+    {
+      "id": "n_16",
+      "type": "hold",
+      "label": "夹",
+      "startTime": 47.04,
+      "duration": 2.33,
+      "endTime": 49.37,
+      "section": "副歌长夹"
+    },
+    {
+      "id": "n_17",
+      "type": "hold",
+      "label": "夹",
+      "startTime": 50.52,
+      "duration": 2.33,
+      "endTime": 52.85,
+      "section": "副歌长夹"
+    },
+    {
+      "id": "n_18",
+      "type": "hold",
+      "label": "夹",
+      "startTime": 53.98,
+      "duration": 2.33,
+      "endTime": 56.31,
+      "section": "副歌长夹"
+    }
+  ]
+}
