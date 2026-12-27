@@ -106,7 +106,8 @@ export class GameEngine {
       status: 'upcoming', // 'upcoming' | 'holding' | 'completed' | 'missed'
       holdProgress: 0,    // 0..1
       heldDuration: 0,
-      guideTriggered: false
+      guideTriggered: false,
+      guideReleased: false
     }));
   }
 
@@ -135,6 +136,8 @@ export class GameEngine {
     this.isPressed = true;
 
     if (this.mode === 'guide') return;
+
+    this._emit('clampStart', {});
 
     // Find closest upcoming note within judgement window
     let candidate = null;
@@ -172,6 +175,8 @@ export class GameEngine {
     this.isPressed = false;
 
     if (this.mode === 'guide') return;
+
+    this._emit('clampEnd', {});
 
     // Check active hold note release
     if (this.activeHoldNote && this.activeHoldNote.status === 'holding') {
@@ -279,16 +284,17 @@ export class GameEngine {
             this.perfectCount++;
             this.score += 300;
             this.bursts.push({ time: currentTime, intensity: 0.9 });
-            this._emit('guideCue', { isSqueeze: true });
+            this._emit('guideCue', { isSqueeze: true, isTap: note.type === 'tap' });
           }
           if (note.type === 'hold') {
             note.holdProgress = Math.min(1, (currentTime - note.startTime) / note.duration);
             this.totalHoldSeconds += clampedDt;
           }
-        } else if (currentTime > note.endTime && note.status === 'holding') {
+        } else if (currentTime > note.endTime && note.guideTriggered && !note.guideReleased) {
+          note.guideReleased = true;
           note.status = 'completed';
           note.holdProgress = 1;
-          this._emit('guideCue', { isSqueeze: false });
+          this._emit('guideCue', { isSqueeze: false, isTap: note.type === 'tap' });
         }
         continue;
       }

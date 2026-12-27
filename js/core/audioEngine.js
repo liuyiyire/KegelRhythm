@@ -53,11 +53,11 @@ export class AudioEngine {
       this.analyser.connect(this.ctx.destination);
 
       this.musicGain = this.ctx.createGain();
-      this.musicGain.gain.value = 0.72;
+      this.musicGain.gain.value = 0.66;
       this.musicGain.connect(this.masterGain);
 
       this.sfxGain = this.ctx.createGain();
-      this.sfxGain.gain.value = this.sfxEnabled ? 0.55 : 0;
+      this.sfxGain.gain.value = this.sfxEnabled ? 0.92 : 0;
       this.sfxGain.connect(this.masterGain);
     }
     if (this.ctx.state === 'suspended') {
@@ -105,7 +105,7 @@ export class AudioEngine {
   setSfxEnabled(enabled) {
     this.sfxEnabled = enabled;
     if (this.sfxGain && this.ctx) {
-      this.sfxGain.gain.setTargetAtTime(enabled ? 0.55 : 0, this.ctx.currentTime, 0.02);
+      this.sfxGain.gain.setTargetAtTime(enabled ? 0.92 : 0, this.ctx.currentTime, 0.02);
     }
   }
 
@@ -443,19 +443,138 @@ export class AudioEngine {
     });
   }
 
-  playGuideCue(isSqueeze) {
+  /**
+   * Distinct "夹" (Clamp / Squeeze Upward) SFX:
+   * Elastic upward pitch lift (330Hz -> 660Hz) + bright jade bell harmonic + crisp tactile snap.
+   */
+  playClampSound(isTap = false) {
     if (!this.sfxEnabled || this.muted || !this.ctx) return;
-    const now = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(isSqueeze ? 587 : 392, now);
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.11, now + 0.01);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
-    osc.connect(gain);
-    gain.connect(this.sfxGain);
-    osc.start(now);
-    osc.stop(now + 0.17);
+    const ctx = this.ctx;
+    const now = ctx.currentTime;
+
+    // 1. Upward elastic tightening sweep ("提气向上")
+    const liftOsc = ctx.createOscillator();
+    const liftGain = ctx.createGain();
+    liftOsc.type = 'triangle';
+    liftOsc.frequency.setValueAtTime(isTap ? 392 : 330, now);
+    liftOsc.frequency.exponentialRampToValueAtTime(isTap ? 784 : 660, now + 0.11);
+
+    liftGain.gain.setValueAtTime(0.001, now);
+    liftGain.gain.linearRampToValueAtTime(0.24, now + 0.014);
+    liftGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.21);
+
+    liftOsc.connect(liftGain);
+    liftGain.connect(this.sfxGain);
+    liftOsc.start(now);
+    liftOsc.stop(now + 0.23);
+
+    // 2. Bright sparkling jade-chime harmonic ping (cuts cleanly through MP3)
+    const bellOsc = ctx.createOscillator();
+    const bellGain = ctx.createGain();
+    bellOsc.type = 'sine';
+    bellOsc.frequency.setValueAtTime(isTap ? 1174.66 : 987.77, now + 0.02);
+    bellOsc.frequency.exponentialRampToValueAtTime(isTap ? 1318.5 : 1174.66, now + 0.14);
+
+    bellGain.gain.setValueAtTime(0.001, now + 0.02);
+    bellGain.gain.linearRampToValueAtTime(0.14, now + 0.035);
+    bellGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+
+    bellOsc.connect(bellGain);
+    bellGain.connect(this.sfxGain);
+    bellOsc.start(now + 0.02);
+    bellOsc.stop(now + 0.28);
+
+    // 3. Crisp tactile wooden-pop attack transient
+    const popOsc = ctx.createOscillator();
+    const popGain = ctx.createGain();
+    popOsc.type = 'sine';
+    popOsc.frequency.setValueAtTime(1450, now);
+    popOsc.frequency.exponentialRampToValueAtTime(520, now + 0.025);
+
+    popGain.gain.setValueAtTime(0.16, now);
+    popGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
+
+    popOsc.connect(popGain);
+    popGain.connect(this.sfxGain);
+    popOsc.start(now);
+    popOsc.stop(now + 0.04);
+  }
+
+  /**
+   * Distinct "松" (Release / Lotus Bloom) SFX:
+   * Gentle downward breathy sigh (filtered air whoosh) + warm relaxing descending pentatonic drop.
+   */
+  playReleaseSound() {
+    if (!this.sfxEnabled || this.muted || !this.ctx) return;
+    const ctx = this.ctx;
+    const now = ctx.currentTime;
+
+    // 1. Warm downward relaxing glide (523Hz -> 294Hz)
+    const dropOsc = ctx.createOscillator();
+    const dropGain = ctx.createGain();
+    dropOsc.type = 'sine';
+    dropOsc.frequency.setValueAtTime(523.25, now);
+    dropOsc.frequency.exponentialRampToValueAtTime(293.66, now + 0.22);
+
+    dropGain.gain.setValueAtTime(0.001, now);
+    dropGain.gain.linearRampToValueAtTime(0.22, now + 0.02);
+    dropGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.29);
+
+    dropOsc.connect(dropGain);
+    dropGain.connect(this.sfxGain);
+    dropOsc.start(now);
+    dropOsc.stop(now + 0.31);
+
+    // 2. Soft low warm bloom tail (392Hz -> 330Hz)
+    const warmOsc = ctx.createOscillator();
+    const warmGain = ctx.createGain();
+    warmOsc.type = 'sine';
+    warmOsc.frequency.setValueAtTime(392.0, now + 0.05);
+    warmOsc.frequency.exponentialRampToValueAtTime(329.63, now + 0.24);
+
+    warmGain.gain.setValueAtTime(0.001, now + 0.05);
+    warmGain.gain.linearRampToValueAtTime(0.11, now + 0.075);
+    warmGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+
+    warmOsc.connect(warmGain);
+    warmGain.connect(this.sfxGain);
+    warmOsc.start(now + 0.05);
+    warmOsc.stop(now + 0.34);
+
+    // 3. Soft airy exhale / petal-bloom whoosh (bandpass noise sweeping downward)
+    const dur = 0.22;
+    const bufferSize = Math.floor(ctx.sampleRate * dur);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      const env = Math.sin((i / bufferSize) * Math.PI);
+      data[i] = (Math.random() * 2 - 1) * env;
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.Q.value = 1.4;
+    filter.frequency.setValueAtTime(920, now);
+    filter.frequency.exponentialRampToValueAtTime(320, now + dur);
+
+    const nGain = ctx.createGain();
+    nGain.gain.setValueAtTime(0.001, now);
+    nGain.gain.linearRampToValueAtTime(0.15, now + 0.04);
+    nGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+    noise.connect(filter);
+    filter.connect(nGain);
+    nGain.connect(this.sfxGain);
+    noise.start(now);
+  }
+
+  playGuideCue(isSqueeze, isTap = false) {
+    if (isSqueeze) {
+      this.playClampSound(isTap);
+    } else {
+      this.playReleaseSound();
+    }
   }
 }

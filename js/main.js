@@ -397,8 +397,16 @@ for (const btn of langButtons) {
 
 // Engine event bindings (SFX + haptics + session finish)
 engine.onEvent = (type, payload) => {
-  if (type === 'hit') {
-    audio.playSqueezeHit(payload.quality);
+  if (type === 'clampStart') {
+    audio.playClampSound(false);
+    vibrate(20);
+  } else if (type === 'clampEnd') {
+    audio.playReleaseSound();
+    vibrate(10);
+  } else if (type === 'hit') {
+    if (payload.quality === 'PERFECT') {
+      audio.playSqueezeHit(payload.quality);
+    }
     vibrate(payload.type === 'tap' ? 18 : 25);
   } else if (type === 'holdComplete') {
     audio.playHoldComplete();
@@ -406,7 +414,7 @@ engine.onEvent = (type, payload) => {
   } else if (type === 'miss') {
     audio.playSqueezeHit('MISS');
   } else if (type === 'guideCue') {
-    audio.playGuideCue(payload.isSqueeze);
+    audio.playGuideCue(payload.isSqueeze, payload.isTap);
     vibrate(payload.isSqueeze ? 22 : 10);
   } else if (type === 'finish') {
     audio.stop();
