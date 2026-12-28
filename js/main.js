@@ -50,8 +50,21 @@ const sloganText = document.getElementById('sloganText');
 const startCtaText = document.getElementById('startCtaText');
 const footerCopyright = document.getElementById('footerCopyright');
 
-// Language switcher buttons (中 | EN | 日 | ไทย)
+// Language slider & top-to-bottom ordered UI tier elements
+const langSwitcher = document.getElementById('langSwitcher');
+const langSliderThumb = document.getElementById('langSliderThumb');
 const langButtons = Array.from(document.querySelectorAll('.lang-switch-btn[data-lang]'));
+
+// Zone containers ordered top (index 0) -> bottom (index 12) for cascading soft language transition
+const zonePolicy = document.querySelector('.gov-tier-policy');
+const zonePlatform = document.querySelector('.gov-tier-platform');
+const zoneModule = document.querySelector('.gov-tier-module');
+const zoneTicker = document.querySelector('.gov-ticker');
+const zoneSongLine = document.querySelector('.stage-song-line');
+const zoneBeatStat = document.querySelector('.beat-stat');
+const zoneLiveStrip = document.getElementById('liveStrip');
+const zoneFaceBar = document.getElementById('faceFilterBar');
+const zoneFooterOps = document.querySelector('.footer-ops');
 
 // Sky face camera controls & toast
 const btnCamera = document.getElementById('btnCamera');
@@ -257,82 +270,175 @@ function syncSongHud() {
   hudDifficulty.textContent = disp.difficulty;
 }
 
-function syncLangButtons() {
-  for (const btn of langButtons) {
-    const l = btn.dataset.lang;
-    btn.classList.toggle('is-active', l === activeLang);
+function syncLangButtons(pos = sliderPos) {
+  const nearest = Math.max(0, Math.min(LANG_ORDER.length - 1, Math.round(pos)));
+  for (let i = 0; i < langButtons.length; i++) {
+    langButtons[i].classList.toggle('is-active', i === nearest);
   }
 }
 
-function applyDisplayLanguage(lang, { skipTickerReset = false } = {}) {
-  if (!I18N[lang]) lang = 'zh';
-  activeLang = lang;
-  engine.lang = lang;
+// ==================== SOFT SLIDING TOP-TO-BOTTOM LANGUAGE CASCADE (13 ORDERED TIERS) ====================
+const LANG_ORDER = ['zh', 'en', 'ja', 'th'];
+const CASCADE_COUNT = 13;
+const zoneLangs = new Array(CASCADE_COUNT).fill(null);
+let sliderPos = 0;            // Continuous 0..3 position of the red sliding thumb
+let cascadeOriginIdx = 0;     // Starting integer slot of current drag/click gesture
+let sliderAnimRaf = null;
+let lastStageHeight = 0;
+
+function pulseZone(el) {
+  if (!el) return;
+  el.classList.remove('lang-cascade-pop');
+  void el.offsetWidth;
+  el.classList.add('lang-cascade-pop');
+}
+
+function setZoneAttr(el, lang) {
+  if (el) el.dataset.zlang = lang;
+}
+
+/**
+ * Applies language `lang` to a single top-to-bottom UI tier `index` (0 = topmost, 12 = bottommost).
+ */
+function applyZoneLanguage(index, lang, animate = true) {
+  if (zoneLangs[index] === lang) return;
+  zoneLangs[index] = lang;
   const pack = getPack(lang);
 
-  // Toggle foreign gov-site layout bug classes (Chinese stays pristine!)
+  switch (index) {
+    case 0: // Tier 1: Policy Engineering eyebrow
+      setZoneAttr(zonePolicy, lang);
+      if (hudTag) hudTag.textContent = pack.policyName;
+      if (policyMeta) policyMeta.innerHTML = pack.policyMeta;
+      if (animate) pulseZone(hudTag);
+      break;
+    case 1: // Tier 2: Informatization Platform brand
+      setZoneAttr(zonePlatform, lang);
+      if (govSeal) govSeal.textContent = pack.seal;
+      if (platformName) platformName.textContent = pack.platformName;
+      if (platformVersion) platformVersion.textContent = pack.platformVersion;
+      if (animate) pulseZone(zonePlatform);
+      break;
+    case 2: // Tier 3: Module breadcrumb & action nav bar
+      setZoneAttr(zoneModule, lang);
+      if (moduleLabel) moduleLabel.textContent = pack.moduleLabel;
+      if (moduleName) moduleName.innerHTML = pack.moduleName;
+      btnSongs.textContent = pack.navSongs;
+      modeBadge.textContent = engine.mode === 'guide' ? pack.navModeGuide : pack.navModePlay;
+      btnCamera.textContent = pack.navCamera;
+      iconSoundOn.textContent = pack.navSoundOn;
+      iconSoundOff.textContent = pack.navSoundOff;
+      iconPause.textContent = pack.navPause;
+      iconPlay.textContent = pack.navPlay;
+      if (btnProjectInfo) btnProjectInfo.textContent = pack.navInfo;
+      if (animate) pulseZone(zoneModule);
+      break;
+    case 3: // System Rolling Notice Marquee
+      setZoneAttr(zoneTicker, lang);
+      if (tickerBadge) tickerBadge.textContent = pack.tickerBadge;
+      if (tickerTrack) {
+        const items = tickerTrack.querySelectorAll('.ticker-item');
+        if (items.length >= 6) {
+          items.forEach((el, i) => {
+            el.textContent = pack.notices[i % pack.notices.length];
+          });
+        } else {
+          tickerTrack.innerHTML = [
+            ...pack.notices.map((n) => `<span class="ticker-item">${n}</span>`),
+            ...pack.notices.map((n) => `<span class="ticker-item" aria-hidden="true">${n}</span>`)
+          ].join('');
+        }
+      }
+      if (animate) pulseZone(zoneTicker);
+      break;
+    case 4: // Sky Hero Title
+      setZoneAttr(stageHeroTitle, lang);
+      if (stageHeroTitle) stageHeroTitle.innerHTML = pack.heroTitleHtml;
+      if (animate) pulseZone(stageHeroTitle);
+      break;
+    case 5: // Stage Telemetry Row 1 (Song line + Beat stat)
+      setZoneAttr(zoneSongLine, lang);
+      setZoneAttr(zoneBeatStat, lang);
+      if (hudDiffLabel) hudDiffLabel.textContent = pack.diffLabel;
+      if (beatPrefix) beatPrefix.textContent = pack.beatPrefix;
+      if (beatSuffix) beatSuffix.textContent = pack.beatSuffix;
+      {
+        const disp = getSongDisplay(currentSong, lang);
+        hudSongTitle.textContent = disp.title;
+        hudSongArtist.textContent = disp.artist;
+        hudDifficulty.textContent = disp.difficulty;
+      }
+      if (animate) {
+        pulseZone(zoneSongLine);
+        pulseZone(zoneBeatStat);
+      }
+      break;
+    case 6: // Stage Telemetry Row 2 (Live clamping + Camera link)
+      setZoneAttr(zoneLiveStrip, lang);
+      setZoneAttr(zoneFaceBar, lang);
+      if (hudHoldLabel) hudHoldLabel.textContent = pack.holdLabel;
+      if (hudScoreLabel) hudScoreLabel.textContent = pack.scoreLabel;
+      hudModeChip.textContent = engine.mode === 'guide' ? pack.modeChipGuide : pack.modeChipPlay;
+      btnEnableSkyFace.textContent = pack.skyOn;
+      btnDisableSkyFace.textContent = pack.skyOff;
+      if (animate) {
+        pulseZone(zoneLiveStrip);
+        pulseZone(zoneFaceBar);
+      }
+      break;
+    case 7: // Center Start Trigger + Canvas Note/Judgement Language
+      setZoneAttr(btnStartCta, lang);
+      engine.lang = lang;
+      if (startCtaText) startCtaText.textContent = pack.startCta;
+      if (animate && !btnStartCta.classList.contains('hidden')) pulseZone(btnStartCta);
+      break;
+    case 8: // Bottom Action Cue Main
+      setZoneAttr(promptMain, lang);
+      {
+        const p = engine.getPromptState(lang);
+        promptMain.textContent = p.text;
+      }
+      if (animate) pulseZone(promptMain);
+      break;
+    case 9: // Bottom Action Cue Blessing & Sub
+      setZoneAttr(promptBlessing, lang);
+      setZoneAttr(promptSub, lang);
+      {
+        const p = engine.getPromptState(lang);
+        if (promptBlessing && p.blessing) promptBlessing.textContent = p.blessing;
+        promptSub.textContent = p.sub;
+      }
+      if (animate) pulseZone(promptBlessing);
+      break;
+    case 10: // Red Official Propaganda Slogan Banner
+      setZoneAttr(sloganBar, lang);
+      if (sloganText) sloganText.textContent = pack.slogans[sloganIdx % pack.slogans.length];
+      if (animate) pulseZone(sloganBar);
+      break;
+    case 11: // Footer Ops Row (Check-in streak + Info/Restart links)
+      setZoneAttr(zoneFooterOps, lang);
+      streakPill.textContent = pack.streakDays(engine.stats.streakDays || 0);
+      if (btnFooterInfo) btnFooterInfo.textContent = pack.footerInfo;
+      btnRestart.textContent = pack.footerRestart;
+      if (animate) pulseZone(zoneFooterOps);
+      break;
+    case 12: // Bottommost Official Copyright Footer
+      setZoneAttr(footerCopyright, lang);
+      if (footerCopyright) footerCopyright.innerHTML = pack.copyrightHtml;
+      if (animate) pulseZone(footerCopyright);
+      break;
+  }
+}
+
+function updateModalTranslations(lang) {
+  const pack = getPack(lang);
   document.body.classList.toggle('lang-buggy', lang !== 'zh');
   document.body.classList.toggle('lang-en', lang === 'en');
   document.body.classList.toggle('lang-ja', lang === 'ja');
   document.body.classList.toggle('lang-th', lang === 'th');
-
   document.documentElement.lang = pack.htmlLang;
   document.title = pack.pageTitle;
-  syncLangButtons();
 
-  // Top 3-tier gov masthead
-  if (hudTag) hudTag.textContent = pack.policyName;
-  if (policyMeta) policyMeta.innerHTML = pack.policyMeta;
-  if (govSeal) govSeal.textContent = pack.seal;
-  if (platformName) platformName.textContent = pack.platformName;
-  if (platformVersion) platformVersion.textContent = pack.platformVersion;
-  if (moduleLabel) moduleLabel.textContent = pack.moduleLabel;
-  if (moduleName) moduleName.innerHTML = pack.moduleName;
-
-  // Nav controls
-  btnSongs.textContent = pack.navSongs;
-  modeBadge.textContent = engine.mode === 'guide' ? pack.navModeGuide : pack.navModePlay;
-  btnCamera.textContent = pack.navCamera;
-  iconSoundOn.textContent = pack.navSoundOn;
-  iconSoundOff.textContent = pack.navSoundOff;
-  iconPause.textContent = pack.navPause;
-  iconPlay.textContent = pack.navPlay;
-  if (btnProjectInfo) btnProjectInfo.textContent = pack.navInfo;
-
-  // System Rolling Notice Marquee
-  if (tickerBadge) tickerBadge.textContent = pack.tickerBadge;
-  if (tickerTrack && !skipTickerReset) {
-    tickerTrack.innerHTML = [
-      ...pack.notices.map((n) => `<span class="ticker-item">${n}</span>`),
-      ...pack.notices.map((n) => `<span class="ticker-item" aria-hidden="true">${n}</span>`)
-    ].join('');
-  } else if (tickerTrack) {
-    const items = tickerTrack.querySelectorAll('.ticker-item');
-    items.forEach((el, i) => {
-      el.textContent = pack.notices[i % pack.notices.length];
-    });
-  }
-
-  // Stage Hero & Telemetry
-  if (stageHeroTitle) stageHeroTitle.innerHTML = pack.heroTitleHtml;
-  if (hudDiffLabel) hudDiffLabel.textContent = pack.diffLabel;
-  if (hudHoldLabel) hudHoldLabel.textContent = pack.holdLabel;
-  if (hudScoreLabel) hudScoreLabel.textContent = pack.scoreLabel;
-  hudModeChip.textContent = engine.mode === 'guide' ? pack.modeChipGuide : pack.modeChipPlay;
-  if (beatPrefix) beatPrefix.textContent = pack.beatPrefix;
-  if (beatSuffix) beatSuffix.textContent = pack.beatSuffix;
-  btnEnableSkyFace.textContent = pack.skyOn;
-  btnDisableSkyFace.textContent = pack.skyOff;
-  if (startCtaText) startCtaText.textContent = pack.startCta;
-
-  // Slogan bar & footer
-  renderSlogan();
-  updateStreakText();
-  if (btnFooterInfo) btnFooterInfo.textContent = pack.footerInfo;
-  btnRestart.textContent = pack.footerRestart;
-  if (footerCopyright) footerCopyright.innerHTML = pack.copyrightHtml;
-
-  // Filing Info Modal
   if (infoEyebrow) infoEyebrow.textContent = pack.infoEyebrow;
   if (infoTitle) infoTitle.textContent = pack.infoTitle;
   if (govInfoTable) {
@@ -342,16 +448,11 @@ function applyDisplayLanguage(lang, { skipTickerReset = false } = {}) {
     `;
   }
   if (infoSloganHeading) infoSloganHeading.textContent = pack.infoSloganHeading;
-  if (infoSloganList) {
-    infoSloganList.innerHTML = pack.slogans.map((s) => `<li>${s}</li>`).join('');
-  }
+  if (infoSloganList) infoSloganList.innerHTML = pack.slogans.map((s) => `<li>${s}</li>`).join('');
   if (infoNoticeHeading) infoNoticeHeading.textContent = pack.infoNoticeHeading;
-  if (infoNoticeList) {
-    infoNoticeList.innerHTML = pack.notices.map((n) => `<li>${n}</li>`).join('');
-  }
+  if (infoNoticeList) infoNoticeList.innerHTML = pack.notices.map((n) => `<li>${n}</li>`).join('');
   if (infoCopyright) infoCopyright.innerHTML = pack.infoCopyrightHtml;
 
-  // Song, Pause & Result Modals
   if (songModalEyebrow) songModalEyebrow.textContent = pack.songModalEyebrow;
   if (songModalTitle) songModalTitle.textContent = pack.songModalTitle;
   if (songModalDesc) songModalDesc.textContent = pack.songModalDesc;
@@ -378,21 +479,170 @@ function applyDisplayLanguage(lang, { skipTickerReset = false } = {}) {
   btnPlayAgain.textContent = pack.btnPlayAgain;
   btnResultSongs.textContent = pack.btnResultSongs;
 
-  syncSongHud();
   renderSongList();
+}
+
+/**
+ * Maps continuous slider position `pos` (0..3) onto the red sliding thumb AND
+ * top-to-bottom ordered UI cascade (index 0 -> 12).
+ */
+function renderLanguageCascade(pos, animate = true) {
+  sliderPos = Math.max(0, Math.min(LANG_ORDER.length - 1, pos));
+  if (langSliderThumb) {
+    langSliderThumb.style.setProperty('--slider-pos', sliderPos.toFixed(4));
+  }
+  syncLangButtons(sliderPos);
+
+  const rounded = Math.round(sliderPos);
+  if (Math.abs(sliderPos - rounded) < 0.001) {
+    const exactLang = LANG_ORDER[rounded];
+    for (let i = 0; i < CASCADE_COUNT; i++) {
+      applyZoneLanguage(i, exactLang, animate);
+    }
+  } else {
+    const lo = Math.floor(sliderPos);
+    const hi = Math.min(LANG_ORDER.length - 1, lo + 1);
+    const frac = sliderPos - lo;
+
+    // Direction-aware pair so BOTH left->right AND right->left wipe cleanly top-to-bottom
+    const movingRight = sliderPos >= cascadeOriginIdx;
+    const fromLang = movingRight ? LANG_ORDER[lo] : LANG_ORDER[hi];
+    const toLang = movingRight ? LANG_ORDER[hi] : LANG_ORDER[lo];
+    const progress = movingRight ? frac : (1 - frac);
+    const cutoff = Math.round(progress * CASCADE_COUNT);
+
+    for (let i = 0; i < CASCADE_COUNT; i++) {
+      applyZoneLanguage(i, i < cutoff ? toLang : fromLang, animate);
+    }
+  }
+
+  // Only re-measure flex canvas stage if header height actually changed
+  if (govStage && govStage.clientHeight !== lastStageHeight) {
+    lastStageHeight = govStage.clientHeight;
+    handleResize();
+  }
+}
+
+function animateSliderTo(targetIdx, { durationMs = null, announceToast = true } = {}) {
+  const clampedTarget = Math.max(0, Math.min(LANG_ORDER.length - 1, Math.round(targetIdx)));
+  if (sliderAnimRaf) {
+    cancelAnimationFrame(sliderAnimRaf);
+    sliderAnimRaf = null;
+  }
+
+  const startPos = sliderPos;
+  const dist = Math.abs(clampedTarget - startPos);
+  if (dist < 0.002) {
+    finalizeLanguageAt(clampedTarget, announceToast);
+    return;
+  }
+
+  const dur = durationMs || Math.round(260 + Math.min(2.5, dist) * 180);
+  const startMs = performance.now();
+
+  const step = (now) => {
+    const t = Math.min(1, (now - startMs) / dur);
+    // Smooth ease-out / ease-in-out curve
+    const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    renderLanguageCascade(startPos + (clampedTarget - startPos) * eased, true);
+    if (t < 1) {
+      sliderAnimRaf = requestAnimationFrame(step);
+    } else {
+      sliderAnimRaf = null;
+      finalizeLanguageAt(clampedTarget, announceToast);
+    }
+  };
+  sliderAnimRaf = requestAnimationFrame(step);
+}
+
+function finalizeLanguageAt(idx, announceToast = false) {
+  const lang = LANG_ORDER[idx] || 'zh';
+  const changed = lang !== activeLang;
+  baseLang = lang;
+  activeLang = lang;
+  cascadeOriginIdx = idx;
+  renderLanguageCascade(idx, false);
+  updateModalTranslations(lang);
+  requestAnimationFrame(handleResize);
+  if (announceToast && changed) {
+    showToast(getPack(lang).toastLang);
+  }
+}
+
+function applyDisplayLanguage(lang) {
+  const idx = Math.max(0, LANG_ORDER.indexOf(lang));
+  baseLang = LANG_ORDER[idx];
+  activeLang = baseLang;
+  cascadeOriginIdx = idx;
+  renderLanguageCascade(idx, false);
+  updateModalTranslations(baseLang);
   requestAnimationFrame(handleResize);
 }
 
-for (const btn of langButtons) {
-  btn.addEventListener('click', () => {
-    const lang = btn.dataset.lang;
-    if (!I18N[lang]) return;
-    baseLang = lang;
-    isClampGlowing = false;
-    if (govStage) govStage.classList.remove('is-clamping-glow');
-    applyDisplayLanguage(baseLang);
-    showToast(getPack(baseLang).toastLang);
+// Unified Click + Drag + Snap Pointer Gesture on #langSwitcher
+if (langSwitcher) {
+  let dragPointerId = null;
+  let dragStartX = 0;
+  let dragStartPos = 0;
+  let hasDragged = false;
+  let switcherRect = null;
+
+  langSwitcher.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    if (sliderAnimRaf) {
+      cancelAnimationFrame(sliderAnimRaf);
+      sliderAnimRaf = null;
+    }
+    dragPointerId = e.pointerId;
+    switcherRect = langSwitcher.getBoundingClientRect();
+    dragStartX = e.clientX;
+    dragStartPos = sliderPos;
+    cascadeOriginIdx = Math.round(sliderPos);
+    hasDragged = false;
+    langSwitcher.classList.add('is-dragging');
+    langSwitcher.setPointerCapture(e.pointerId);
   });
+
+  langSwitcher.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== dragPointerId || !switcherRect) return;
+    const dx = e.clientX - dragStartX;
+    if (Math.abs(dx) > 4) {
+      hasDragged = true;
+    }
+    if (!hasDragged) return;
+    const slotW = switcherRect.width / LANG_ORDER.length;
+    const nextPos = Math.max(0, Math.min(LANG_ORDER.length - 1, dragStartPos + dx / slotW));
+    // If user drags past an intermediate slot, update origin so the next segment also wipes top-down
+    if (nextPos >= cascadeOriginIdx + 1) {
+      cascadeOriginIdx = Math.floor(nextPos);
+    } else if (nextPos <= cascadeOriginIdx - 1) {
+      cascadeOriginIdx = Math.ceil(nextPos);
+    }
+    renderLanguageCascade(nextPos, true);
+  });
+
+  const finishSliderPointer = (e) => {
+    if (e.pointerId !== dragPointerId || !switcherRect) return;
+    dragPointerId = null;
+    langSwitcher.classList.remove('is-dragging');
+    const slotW = switcherRect.width / LANG_ORDER.length;
+
+    if (!hasDragged) {
+      // Crisp Click/Tap -> animate smoothly across to clicked slot with top-to-bottom cascade
+      const relX = e.clientX - switcherRect.left;
+      const clickedIdx = Math.max(0, Math.min(LANG_ORDER.length - 1, Math.floor(relX / slotW)));
+      cascadeOriginIdx = Math.round(sliderPos);
+      animateSliderTo(clickedIdx, { announceToast: true });
+    } else {
+      // Released mid-drag -> auto-snap to whichever language has the larger share, animating remaining tiers!
+      const snapIdx = Math.max(0, Math.min(LANG_ORDER.length - 1, Math.round(sliderPos)));
+      animateSliderTo(snapIdx, { durationMs: 240, announceToast: true });
+    }
+    switcherRect = null;
+  };
+
+  langSwitcher.addEventListener('pointerup', finishSliderPointer);
+  langSwitcher.addEventListener('pointercancel', finishSliderPointer);
 }
 
 // Engine event bindings (SFX + haptics + session finish)
@@ -810,17 +1060,18 @@ function tick(nowMs) {
     }
   }
 
-  // Update bottom big prompt
-  const prompt = engine.getPromptState();
-  if (promptMain.textContent !== prompt.text) {
-    promptMain.textContent = prompt.text;
+  // Update bottom big prompt respecting per-zone cascading languages (zone 8 vs zone 9)
+  const promptMainState = engine.getPromptState(zoneLangs[8] || activeLang);
+  if (promptMain.textContent !== promptMainState.text) {
+    promptMain.textContent = promptMainState.text;
   }
-  promptMain.classList.toggle('is-active', prompt.active);
-  if (promptBlessing && prompt.blessing && promptBlessing.textContent !== prompt.blessing) {
-    promptBlessing.textContent = prompt.blessing;
+  promptMain.classList.toggle('is-active', promptMainState.active);
+  const promptSubState = engine.getPromptState(zoneLangs[9] || activeLang);
+  if (promptBlessing && promptSubState.blessing && promptBlessing.textContent !== promptSubState.blessing) {
+    promptBlessing.textContent = promptSubState.blessing;
   }
-  if (promptSub.textContent !== prompt.sub) {
-    promptSub.textContent = prompt.sub;
+  if (promptSub.textContent !== promptSubState.sub) {
+    promptSub.textContent = promptSubState.sub;
   }
 
   const spectrum = engine.state === 'playing' ? audio.getSpectrum(32) : null;

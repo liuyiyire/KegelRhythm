@@ -397,8 +397,8 @@ export class GameEngine {
   /**
    * Computes current bottom big status cue word (like "准备" / "夹紧" / "放松")
    */
-  getPromptState() {
-    const lang = this.lang || 'zh';
+  getPromptState(langOverride = null) {
+    const lang = langOverride || this.lang || 'zh';
     const isGuide = this.mode === 'guide';
     const holdingActive = this.isPressed || isGuide;
 

@@ -132,29 +132,61 @@ body {
 }
 
 .lang-switcher {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-  border: 1px solid rgba(255, 232, 140, 0.72);
-  background: rgba(4, 24, 58, 0.45);
   position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(4, 24px);
+  width: 96px;
+  height: 17px;
+  align-items: stretch;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 232, 140, 0.78);
+  background: rgba(4, 24, 58, 0.52);
   z-index: 25;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  overflow: hidden;
+}
+
+.lang-switcher.is-dragging {
+  cursor: grabbing;
+  border-color: var(--gov-gold);
+  box-shadow: 0 0 8px rgba(255, 216, 77, 0.55);
+}
+
+.lang-slider-thumb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 25%;
+  background: var(--gov-red);
+  box-shadow: inset 0 0 0 1px rgba(255, 216, 77, 0.65);
+  transform: translateX(calc(var(--slider-pos, 0) * 100%));
+  will-change: transform;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .lang-switch-btn {
-  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
   border: none;
-  border-right: 1px solid rgba(255, 232, 140, 0.42);
+  border-right: 1px solid rgba(255, 232, 140, 0.34);
   border-radius: 0;
   background: transparent;
-  color: #fff6cc;
+  color: #e6f0ff;
   font-family: "Times New Roman", "SimSun", "Yu Gothic", "Leelawadee UI", serif;
   font-size: 10px;
   font-weight: 700;
-  padding: 0 4px;
+  padding: 0;
   line-height: 15px;
-  cursor: pointer;
+  text-align: center;
+  cursor: inherit;
   white-space: nowrap;
+  transition: color 0.12s ease;
 }
 
 .lang-switch-btn:last-child {
@@ -162,13 +194,29 @@ body {
 }
 
 .lang-switch-btn:hover {
-  background: rgba(255, 255, 255, 0.18);
   color: #ffffff;
 }
 
 .lang-switch-btn.is-active {
-  background: var(--gov-red);
+  background: transparent;
   color: #fff6cc;
+  text-shadow: 0 1px 2px rgba(70, 0, 0, 0.65);
+}
+
+/* Subtle crisp highlight pulse when a UI tier cascades to a new language */
+.lang-cascade-pop {
+  animation: langTierSweep 0.22s ease-out;
+}
+
+@keyframes langTierSweep {
+  0% {
+    filter: brightness(1.22);
+    transform: translateY(-1px);
+  }
+  100% {
+    filter: brightness(1);
+    transform: translateY(0);
+  }
 }
 
 .status-dot {
@@ -1236,13 +1284,13 @@ body.lang-th {
   font-family: "Leelawadee UI", "Tahoma", "SimSun", sans-serif;
 }
 
-/* Bug 1: Policy eyebrow overflows & collides while keeping language switcher clickable */
-body.lang-buggy .gov-tier-policy {
-  padding: 3px 5px;
+/* Bug 1: Policy eyebrow overflows & collides while keeping fixed-width slider pinned in place */
+.gov-tier-policy[data-zlang]:not([data-zlang="zh"]) {
+  padding: 3px 10px 3px 5px;
   gap: 3px;
 }
 
-body.lang-buggy .policy-name {
+.gov-tier-policy[data-zlang]:not([data-zlang="zh"]) .policy-name {
   font-family: "Times New Roman", "MS Mincho", "Tahoma", serif;
   font-size: 9.5px;
   letter-spacing: -0.2px;
@@ -1251,7 +1299,7 @@ body.lang-buggy .policy-name {
   text-overflow: clip;
 }
 
-body.lang-buggy .policy-meta {
+.gov-tier-policy[data-zlang]:not([data-zlang="zh"]) .policy-meta {
   font-family: "SimSun", monospace;
   font-size: 9px;
   max-width: 112px;
@@ -1260,19 +1308,20 @@ body.lang-buggy .policy-meta {
 }
 
 /* Bug 2: Oversized platform header wraps unevenly, seal drifts top */
-body.lang-buggy .platform-brand {
+.gov-tier-platform[data-zlang]:not([data-zlang="zh"]) .platform-brand {
   align-items: flex-start;
   gap: 6px;
 }
 
-body.lang-buggy .gov-seal {
+.gov-tier-platform[data-zlang]:not([data-zlang="zh"]) .gov-seal {
   font-family: "Times New Roman", serif;
   font-size: 11px;
   letter-spacing: -0.5px;
   margin-top: 2px;
 }
 
-body.lang-buggy .platform-name {
+.gov-tier-platform[data-zlang]:not([data-zlang="zh"]) .platform-name {
+  font-family: "Times New Roman", "MS PGothic", "Leelawadee UI", serif;
   font-size: 14.5px;
   letter-spacing: 0;
   line-height: 1.06;
@@ -1280,12 +1329,12 @@ body.lang-buggy .platform-name {
   word-spacing: 2px;
 }
 
-body.lang-th .platform-name {
+.gov-tier-platform[data-zlang="th"] .platform-name {
   font-size: 14px;
   line-height: 1.15;
 }
 
-body.lang-buggy .platform-version {
+.gov-tier-platform[data-zlang]:not([data-zlang="zh"]) .platform-version {
   font-family: Arial, "SimSun", "Tahoma", sans-serif;
   font-size: 9px;
   line-height: 1.15;
@@ -1294,14 +1343,14 @@ body.lang-buggy .platform-version {
 }
 
 /* Bug 3: Tier 3 Module & Nav bar classic Chinese-width collision & crooked wrap */
-body.lang-buggy .gov-tier-module {
+.gov-tier-module[data-zlang]:not([data-zlang="zh"]) {
   align-items: flex-start;
   padding: 3px 6px;
   gap: 4px;
   overflow: hidden;
 }
 
-body.lang-buggy .module-breadcrumb {
+.gov-tier-module[data-zlang]:not([data-zlang="zh"]) .module-breadcrumb {
   flex: 0 0 43%;
   white-space: normal;
   line-height: 1.08;
@@ -1309,7 +1358,7 @@ body.lang-buggy .module-breadcrumb {
   word-break: break-all;
 }
 
-body.lang-buggy .gov-nav-actions {
+.gov-tier-module[data-zlang]:not([data-zlang="zh"]) .gov-nav-actions {
   flex: 1;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -1317,31 +1366,27 @@ body.lang-buggy .gov-nav-actions {
   line-height: 1.08;
 }
 
-body.lang-buggy .gov-link-btn {
+.gov-tier-module[data-zlang]:not([data-zlang="zh"]) .gov-link-btn {
+  font-family: "Times New Roman", "MS PGothic", "Leelawadee UI", serif;
   font-size: 10.5px;
   padding: 0 1px;
 }
 
 /* Bug 4: Ticker badge keeps narrow Chinese height/padding, text slightly oversized */
-body.lang-buggy .ticker-badge {
+.gov-ticker[data-zlang]:not([data-zlang="zh"]) .ticker-badge {
   font-size: 9px;
   padding: 0 4px;
   letter-spacing: -0.3px;
 }
 
-body.lang-buggy .ticker-item {
+.gov-ticker[data-zlang]:not([data-zlang="zh"]) .ticker-item {
+  font-family: "Times New Roman", "MS PGothic", "Leelawadee UI", serif;
   font-size: 12px;
 }
 
 /* Bug 5: Sky Hero Title wraps lopsidedly with giant mismatched Kegel word */
-body.lang-buggy .stage-top-overlay {
-  top: 4px;
-  left: 4px;
-  right: 4px;
-  gap: 1px;
-}
-
-body.lang-buggy .stage-hero-title {
+.stage-hero-title[data-zlang]:not([data-zlang="zh"]) {
+  font-family: "Times New Roman", "MS PGothic", "Leelawadee UI", serif;
   font-size: 19px;
   line-height: 0.96;
   letter-spacing: 0px;
@@ -1350,12 +1395,12 @@ body.lang-buggy .stage-hero-title {
   padding-left: 4px;
 }
 
-body.lang-th .stage-hero-title {
+.stage-hero-title[data-zlang="th"] {
   font-size: 18px;
   line-height: 1.12;
 }
 
-body.lang-buggy .hero-kegel {
+.stage-hero-title[data-zlang]:not([data-zlang="zh"]) .hero-kegel {
   font-family: Impact, "Arial Black", "MS PGothic", "Leelawadee UI", serif;
   font-size: 27px;
   letter-spacing: 0.5px;
@@ -1363,41 +1408,40 @@ body.lang-buggy .hero-kegel {
   vertical-align: -1px;
 }
 
-/* Bug 6: Left & right telemetry crowd and slightly bump each other */
-body.lang-buggy .stage-telemetry {
-  gap: 2px;
-  margin-top: -1px;
-}
-
-body.lang-buggy .stage-song-line {
+/* Bug 6: Telemetry rows crowd and slightly bump each other */
+.stage-song-line[data-zlang]:not([data-zlang="zh"]) {
+  font-family: "SimSun", "Times New Roman", serif;
   font-size: 10.5px;
   white-space: normal;
   line-height: 1.08;
   max-width: 242px;
 }
 
-body.lang-buggy .live-chip,
-body.lang-buggy .live-sep {
+.live-strip[data-zlang]:not([data-zlang="zh"]) .live-chip,
+.live-strip[data-zlang]:not([data-zlang="zh"]) .live-sep {
+  font-family: "Times New Roman", "MS PGothic", "Leelawadee UI", serif;
   font-size: 10.5px;
 }
 
-body.lang-buggy .beat-stat {
+.beat-stat[data-zlang]:not([data-zlang="zh"]) {
+  font-family: "Times New Roman", "MS PGothic", "Leelawadee UI", serif;
   font-size: 11px;
   text-align: right;
   line-height: 1.08;
   max-width: 138px;
 }
 
-body.lang-buggy .sky-link {
+.face-filter-bar[data-zlang]:not([data-zlang="zh"]) .sky-link {
   font-size: 10px;
   white-space: nowrap;
   margin-right: -3px;
 }
 
 /* Bug 7: Oversized Start CTA wraps unevenly & drifts slightly off-center */
-body.lang-buggy .start-cta {
+.start-cta[data-zlang]:not([data-zlang="zh"]) {
   left: 52%;
   top: 47%;
+  font-family: "Times New Roman", "MS PGothic", "Leelawadee UI", serif;
   font-size: 23px;
   letter-spacing: 0.8px;
   line-height: 0.98;
@@ -1408,7 +1452,8 @@ body.lang-buggy .start-cta {
 }
 
 /* Bug 8: Bottom giant prompt wraps tightly onto 2 slightly overlapping lines */
-body.lang-buggy .prompt-main {
+.prompt-main[data-zlang]:not([data-zlang="zh"]) {
+  font-family: "Times New Roman", "MS PGothic", "Leelawadee UI", serif;
   font-size: 33px;
   letter-spacing: 0.5px;
   line-height: 0.92;
@@ -1416,11 +1461,12 @@ body.lang-buggy .prompt-main {
   -webkit-text-stroke: 4.2px var(--gold-wordart);
 }
 
-body.lang-th .prompt-main {
+.prompt-main[data-zlang="th"] {
   line-height: 1.08;
 }
 
-body.lang-buggy .prompt-blessing {
+.prompt-blessing[data-zlang]:not([data-zlang="zh"]) {
+  font-family: "Times New Roman", "MS PGothic", "Leelawadee UI", serif;
   font-size: 14.5px;
   letter-spacing: 0.3px;
   margin-top: 2px;
@@ -1428,51 +1474,55 @@ body.lang-buggy .prompt-blessing {
   -webkit-text-stroke: 2.5px var(--gold-wordart);
 }
 
-body.lang-buggy .prompt-sub {
+.prompt-sub[data-zlang]:not([data-zlang="zh"]) {
+  font-family: Arial, "SimSun", "Tahoma", sans-serif;
   font-size: 10px;
   line-height: 1.12;
   text-align: center;
 }
 
 /* Bug 9: Red slogan bar clips long foreign slogans hard at the right edge (no ellipsis!) */
-body.lang-buggy .gov-slogan-bar {
+.gov-slogan-bar[data-zlang]:not([data-zlang="zh"]) {
   justify-content: flex-start;
   padding: 4px 6px;
+  font-family: "Times New Roman", "MS PGothic", "Leelawadee UI", serif;
   font-size: 12.5px;
   letter-spacing: 0;
   text-overflow: clip;
 }
 
-body.lang-buggy .slogan-text {
+.gov-slogan-bar[data-zlang]:not([data-zlang="zh"]) .slogan-text {
   overflow: hidden;
   text-overflow: clip;
 }
 
 /* Bug 10: Footer controls squish and wrap awkwardly mid-bracket */
-body.lang-buggy .footer-ops {
+.footer-ops[data-zlang]:not([data-zlang="zh"]) {
   align-items: flex-start;
   gap: 4px;
 }
 
-body.lang-buggy .streak-text {
+.footer-ops[data-zlang]:not([data-zlang="zh"]) .streak-text {
   font-size: 10px;
   line-height: 1.15;
 }
 
-body.lang-buggy .footer-links {
+.footer-ops[data-zlang]:not([data-zlang="zh"]) .footer-links {
   gap: 4px;
   flex-wrap: wrap;
   justify-content: flex-end;
   max-width: 178px;
 }
 
-body.lang-buggy .footer-link-btn {
+.footer-ops[data-zlang]:not([data-zlang="zh"]) .footer-link-btn {
+  font-family: "Times New Roman", "MS PGothic", "Leelawadee UI", serif;
   font-size: 10.5px;
   line-height: 1.12;
   word-break: break-all;
 }
 
-body.lang-buggy .footer-copyright {
+.footer-copyright[data-zlang]:not([data-zlang="zh"]) {
+  font-family: "Times New Roman", "MS PGothic", "Leelawadee UI", serif;
   font-size: 9px;
   line-height: 1.25;
 }
