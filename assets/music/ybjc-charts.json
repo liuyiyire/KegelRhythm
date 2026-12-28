@@ -12,211 +12,310 @@
       "audioUrl": "./assets/music/ybjc-sec1.mp3",
       "notes": [
         {
-          "id": "n_0",
+          "id": "ybjc-sec1_0",
           "type": "hold",
           "label": "夹",
-          "startTime": 2.82,
-          "duration": 1.622,
-          "endTime": 4.442,
-          "section": "主歌夹持"
+          "startTime": 6.24,
+          "duration": 1.09,
+          "endTime": 7.33,
+          "section": "手动打点"
         },
         {
-          "id": "n_1",
-          "type": "hold",
-          "label": "夹",
-          "startTime": 6.08,
-          "duration": 2.162,
-          "endTime": 8.242,
-          "section": "副歌长夹"
-        },
-        {
-          "id": "n_2",
-          "type": "hold",
-          "label": "夹",
-          "startTime": 9.82,
-          "duration": 1.622,
-          "endTime": 11.442,
-          "section": "主歌夹持"
-        },
-        {
-          "id": "n_3",
-          "type": "hold",
-          "label": "夹",
-          "startTime": 13.1,
-          "duration": 2.162,
-          "endTime": 15.262,
-          "section": "副歌长夹"
-        },
-        {
-          "id": "n_4",
+          "id": "ybjc-sec1_1",
           "type": "tap",
           "label": "收",
-          "startTime": 16.92,
+          "startTime": 8.516,
           "duration": 0.36,
-          "endTime": 17.28,
-          "section": "鼓点快收"
+          "endTime": 8.876,
+          "section": "手动打点"
         },
         {
-          "id": "n_5",
+          "id": "ybjc-sec1_2",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 9.31,
+          "duration": 1.202,
+          "endTime": 10.512,
+          "section": "手动打点"
+        },
+        {
+          "id": "ybjc-sec1_3",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 11.63,
+          "duration": 2.17,
+          "endTime": 13.8,
+          "section": "手动打点"
+        },
+        {
+          "id": "ybjc-sec1_4",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 14.649,
+          "duration": 1.181,
+          "endTime": 15.83,
+          "section": "手动打点"
+        },
+        {
+          "id": "ybjc-sec1_5",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 16.83,
+          "duration": 0.4,
+          "endTime": 17.23,
+          "section": "手动打点"
+        },
+        {
+          "id": "ybjc-sec1_6",
           "type": "tap",
           "label": "收",
-          "startTime": 18.02,
+          "startTime": 17.74,
           "duration": 0.36,
-          "endTime": 18.38,
-          "section": "鼓点快收"
+          "endTime": 18.1,
+          "section": "手动添加"
         },
         {
-          "id": "n_6",
+          "id": "ybjc-sec1_7",
           "type": "hold",
           "label": "夹",
-          "startTime": 20.68,
-          "duration": 2.162,
-          "endTime": 22.842,
-          "section": "副歌长夹"
+          "startTime": 19,
+          "duration": 1.04,
+          "endTime": 20.04,
+          "section": "手动打点"
         },
         {
-          "id": "n_7",
+          "id": "ybjc-sec1_8",
           "type": "hold",
           "label": "夹",
-          "startTime": 24.46,
-          "duration": 2.162,
-          "endTime": 26.622,
-          "section": "副歌长夹"
+          "startTime": 21.209,
+          "duration": 0.91,
+          "endTime": 22.119,
+          "section": "手动打点"
         },
         {
-          "id": "n_8",
+          "id": "ybjc-sec1_9",
           "type": "hold",
           "label": "夹",
-          "startTime": 28.24,
-          "duration": 2.162,
-          "endTime": 30.402,
-          "section": "副歌长夹"
+          "startTime": 23.29,
+          "duration": 0.99,
+          "endTime": 24.28,
+          "section": "手动打点"
         },
         {
-          "id": "n_9",
+          "id": "ybjc-sec1_10",
           "type": "hold",
           "label": "夹",
-          "startTime": 32.04,
-          "duration": 2.162,
-          "endTime": 34.202,
-          "section": "副歌长夹"
+          "startTime": 25.388,
+          "duration": 1.12,
+          "endTime": 26.508,
+          "section": "手动打点"
         },
         {
-          "id": "n_10",
+          "id": "ybjc-sec1_11",
           "type": "hold",
           "label": "夹",
-          "startTime": 35.82,
-          "duration": 2.162,
-          "endTime": 37.982,
-          "section": "副歌长夹"
+          "startTime": 27.44,
+          "duration": 1.11,
+          "endTime": 28.55,
+          "section": "手动打点"
         },
         {
-          "id": "n_11",
+          "id": "ybjc-sec1_12",
           "type": "hold",
           "label": "夹",
-          "startTime": 39.6,
-          "duration": 2.162,
-          "endTime": 41.762,
-          "section": "副歌长夹"
+          "startTime": 29.6,
+          "duration": 0.95,
+          "endTime": 30.55,
+          "section": "手动打点"
         },
         {
-          "id": "n_12",
-          "type": "hold",
-          "label": "夹",
-          "startTime": 43.34,
-          "duration": 1.622,
-          "endTime": 44.962,
-          "section": "主歌夹持"
-        },
-        {
-          "id": "n_13",
-          "type": "hold",
-          "label": "夹",
-          "startTime": 46.66,
-          "duration": 1.622,
-          "endTime": 48.282,
-          "section": "主歌夹持"
-        },
-        {
-          "id": "n_14",
-          "type": "hold",
-          "label": "夹",
-          "startTime": 49.86,
-          "duration": 2.162,
-          "endTime": 52.022,
-          "section": "副歌长夹"
-        },
-        {
-          "id": "n_15",
-          "type": "hold",
-          "label": "夹",
-          "startTime": 53.64,
-          "duration": 1.622,
-          "endTime": 55.262,
-          "section": "主歌夹持"
-        },
-        {
-          "id": "n_16",
-          "type": "hold",
-          "label": "夹",
-          "startTime": 56.86,
-          "duration": 2.162,
-          "endTime": 59.022,
-          "section": "副歌长夹"
-        },
-        {
-          "id": "n_17",
+          "id": "ybjc-sec1_13",
           "type": "tap",
           "label": "收",
-          "startTime": 60.72,
+          "startTime": 31.24,
           "duration": 0.36,
-          "endTime": 61.08,
-          "section": "鼓点快收"
+          "endTime": 31.6,
+          "section": "手动添加"
         },
         {
-          "id": "n_18",
+          "id": "ybjc-sec1_14",
           "type": "tap",
           "label": "收",
-          "startTime": 61.72,
+          "startTime": 32.86,
           "duration": 0.36,
-          "endTime": 62.08,
-          "section": "鼓点快收"
+          "endTime": 33.22,
+          "section": "手动添加"
         },
         {
-          "id": "n_19",
+          "id": "ybjc-sec1_15",
           "type": "hold",
           "label": "夹",
-          "startTime": 64.44,
-          "duration": 2.162,
-          "endTime": 66.602,
-          "section": "副歌长夹"
+          "startTime": 33.858,
+          "duration": 1.141,
+          "endTime": 34.999,
+          "section": "手动打点"
         },
         {
-          "id": "n_20",
+          "id": "ybjc-sec1_16",
           "type": "hold",
           "label": "夹",
-          "startTime": 68.26,
-          "duration": 1.622,
-          "endTime": 69.882,
-          "section": "主歌夹持"
+          "startTime": 36.02,
+          "duration": 1.199,
+          "endTime": 37.219,
+          "section": "手动打点"
         },
         {
-          "id": "n_21",
+          "id": "ybjc-sec1_17",
           "type": "hold",
           "label": "夹",
-          "startTime": 71.46,
-          "duration": 2.162,
-          "endTime": 73.622,
-          "section": "副歌长夹"
+          "startTime": 38.148,
+          "duration": 1.15,
+          "endTime": 39.298,
+          "section": "手动打点"
         },
         {
-          "id": "n_22",
+          "id": "ybjc-sec1_18",
           "type": "hold",
           "label": "夹",
-          "startTime": 75.26,
-          "duration": 1.622,
-          "endTime": 76.882,
-          "section": "主歌夹持"
+          "startTime": 40.18,
+          "duration": 1.28,
+          "endTime": 41.46,
+          "section": "手动打点"
+        },
+        {
+          "id": "ybjc-sec1_19",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 42.478,
+          "duration": 1.071,
+          "endTime": 43.549,
+          "section": "手动打点"
+        },
+        {
+          "id": "ybjc-sec1_20",
+          "type": "tap",
+          "label": "收",
+          "startTime": 44.16,
+          "duration": 0.36,
+          "endTime": 44.52,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec1_21",
+          "type": "tap",
+          "label": "收",
+          "startTime": 45.68,
+          "duration": 0.36,
+          "endTime": 46.04,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec1_22",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 46.608,
+          "duration": 1.26,
+          "endTime": 47.868,
+          "section": "手动打点"
+        },
+        {
+          "id": "ybjc-sec1_23",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 48.829,
+          "duration": 1.22,
+          "endTime": 50.049,
+          "section": "手动打点"
+        },
+        {
+          "id": "ybjc-sec1_24",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 50.89,
+          "duration": 1.1,
+          "endTime": 51.99,
+          "section": "手动打点"
+        },
+        {
+          "id": "ybjc-sec1_25",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 53.049,
+          "duration": 1.06,
+          "endTime": 54.109,
+          "section": "手动打点"
+        },
+        {
+          "id": "ybjc-sec1_26",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 55.301,
+          "duration": 1.03,
+          "endTime": 56.331,
+          "section": "手动打点"
+        },
+        {
+          "id": "ybjc-sec1_27",
+          "type": "tap",
+          "label": "收",
+          "startTime": 57.42,
+          "duration": 0.36,
+          "endTime": 57.78,
+          "section": "手动打点"
+        },
+        {
+          "id": "ybjc-sec1_28",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 58.47,
+          "duration": 2,
+          "endTime": 60.47,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec1_29",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 61.568,
+          "duration": 2.76,
+          "endTime": 64.328,
+          "section": "手动打点"
+        },
+        {
+          "id": "ybjc-sec1_30",
+          "type": "tap",
+          "label": "收",
+          "startTime": 64.89,
+          "duration": 0.36,
+          "endTime": 65.25,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec1_31",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 65.81,
+          "duration": 0.58,
+          "endTime": 66.39,
+          "section": "手动打点"
+        },
+        {
+          "id": "ybjc-sec1_32",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 66.949,
+          "duration": 2.14,
+          "endTime": 69.089,
+          "section": "手动打点"
+        },
+        {
+          "id": "ybjc-sec1_33",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 70.17,
+          "duration": 3.39,
+          "endTime": 73.56,
+          "section": "手动打点"
         }
       ]
     },
@@ -231,283 +330,382 @@
       "audioUrl": "./assets/music/ybjc-sec2.mp3",
       "notes": [
         {
-          "id": "n_0",
+          "id": "ybjc-sec2_0",
           "type": "hold",
           "label": "夹",
-          "startTime": 2.52,
-          "duration": 1.565,
-          "endTime": 4.085,
+          "startTime": 3.66,
+          "duration": 1.09,
+          "endTime": 4.75,
+          "section": "副歌长夹"
+        },
+        {
+          "id": "ybjc-sec2_1",
+          "type": "tap",
+          "label": "收",
+          "startTime": 5,
+          "duration": 0.36,
+          "endTime": 5.36,
+          "section": "鼓点快收"
+        },
+        {
+          "id": "ybjc-sec2_2",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 5.69,
+          "duration": 0.95,
+          "endTime": 6.64,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec2_3",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 6.83,
+          "duration": 0.92,
+          "endTime": 7.75,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec2_4",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 8,
+          "duration": 0.84,
+          "endTime": 8.84,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec2_5",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 9.63,
+          "duration": 2,
+          "endTime": 11.63,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec2_6",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 11.85,
+          "duration": 0.59,
+          "endTime": 12.44,
+          "section": "副歌长夹"
+        },
+        {
+          "id": "ybjc-sec2_7",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 12.96,
+          "duration": 0.79,
+          "endTime": 13.75,
           "section": "主歌夹持"
         },
         {
-          "id": "n_1",
-          "type": "tap",
-          "label": "收",
-          "startTime": 5.14,
-          "duration": 0.36,
-          "endTime": 5.5,
-          "section": "鼓点快收"
-        },
-        {
-          "id": "n_2",
-          "type": "tap",
-          "label": "收",
-          "startTime": 5.66,
-          "duration": 0.36,
-          "endTime": 6.02,
-          "section": "鼓点快收"
-        },
-        {
-          "id": "n_3",
+          "id": "ybjc-sec2_8",
           "type": "hold",
           "label": "夹",
-          "startTime": 7.26,
-          "duration": 2.087,
-          "endTime": 9.347,
-          "section": "副歌长夹"
-        },
-        {
-          "id": "n_4",
-          "type": "hold",
-          "label": "夹",
-          "startTime": 10.32,
-          "duration": 2.087,
-          "endTime": 12.407,
-          "section": "副歌长夹"
-        },
-        {
-          "id": "n_5",
-          "type": "tap",
-          "label": "收",
-          "startTime": 13.48,
-          "duration": 0.36,
-          "endTime": 13.84,
-          "section": "鼓点快收"
-        },
-        {
-          "id": "n_6",
-          "type": "tap",
-          "label": "收",
           "startTime": 14,
+          "duration": 1.99,
+          "endTime": 15.99,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec2_9",
+          "type": "tap",
+          "label": "收",
+          "startTime": 16.3,
           "duration": 0.36,
-          "endTime": 14.36,
+          "endTime": 16.66,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec2_10",
+          "type": "tap",
+          "label": "收",
+          "startTime": 17.06,
+          "duration": 0.36,
+          "endTime": 17.42,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec2_11",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 18.05,
+          "duration": 2.06,
+          "endTime": 20.11,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec2_12",
+          "type": "tap",
+          "label": "收",
+          "startTime": 20.23,
+          "duration": 0.36,
+          "endTime": 20.59,
           "section": "鼓点快收"
         },
         {
-          "id": "n_7",
+          "id": "ybjc-sec2_13",
           "type": "hold",
           "label": "夹",
-          "startTime": 15.56,
-          "duration": 1.565,
-          "endTime": 17.125,
+          "startTime": 21.18,
+          "duration": 0.63,
+          "endTime": 21.81,
           "section": "主歌夹持"
         },
         {
-          "id": "n_8",
+          "id": "ybjc-sec2_14",
+          "type": "tap",
+          "label": "收",
+          "startTime": 22.29,
+          "duration": 0.36,
+          "endTime": 22.65,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec2_15",
           "type": "hold",
           "label": "夹",
-          "startTime": 18.18,
-          "duration": 1.565,
-          "endTime": 19.745,
+          "startTime": 23.22,
+          "duration": 1.08,
+          "endTime": 24.3,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec2_16",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 25.31,
+          "duration": 1.08,
+          "endTime": 26.39,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec2_17",
+          "type": "tap",
+          "label": "收",
+          "startTime": 27.32,
+          "duration": 0.36,
+          "endTime": 27.68,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec2_18",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 28.32,
+          "duration": 1.06,
+          "endTime": 29.38,
+          "section": "副歌长夹"
+        },
+        {
+          "id": "ybjc-sec2_19",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 30.54,
+          "duration": 1.03,
+          "endTime": 31.57,
+          "section": "副歌长夹"
+        },
+        {
+          "id": "ybjc-sec2_20",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 32.52,
+          "duration": 1.27,
+          "endTime": 33.79,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec2_21",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 34.34,
+          "duration": 1.1,
+          "endTime": 35.44,
+          "section": "副歌长夹"
+        },
+        {
+          "id": "ybjc-sec2_22",
+          "type": "tap",
+          "label": "收",
+          "startTime": 35.5,
+          "duration": 0.36,
+          "endTime": 35.86,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec2_23",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 36.39,
+          "duration": 0.75,
+          "endTime": 37.14,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec2_24",
+          "type": "tap",
+          "label": "收",
+          "startTime": 37.64,
+          "duration": 0.36,
+          "endTime": 38,
+          "section": "鼓点快收"
+        },
+        {
+          "id": "ybjc-sec2_25",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 38.57,
+          "duration": 2.01,
+          "endTime": 40.58,
           "section": "主歌夹持"
         },
         {
-          "id": "n_9",
+          "id": "ybjc-sec2_26",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 40.93,
+          "duration": 0.58,
+          "endTime": 41.51,
+          "section": "副歌长夹"
+        },
+        {
+          "id": "ybjc-sec2_27",
           "type": "tap",
           "label": "收",
-          "startTime": 20.74,
+          "startTime": 42.92,
           "duration": 0.36,
-          "endTime": 21.1,
-          "section": "鼓点快收"
+          "endTime": 43.28,
+          "section": "手动添加"
         },
         {
-          "id": "n_10",
-          "type": "tap",
-          "label": "收",
-          "startTime": 21.28,
-          "duration": 0.36,
-          "endTime": 21.64,
-          "section": "鼓点快收"
-        },
-        {
-          "id": "n_11",
+          "id": "ybjc-sec2_28",
           "type": "hold",
           "label": "夹",
-          "startTime": 22.86,
-          "duration": 1.565,
-          "endTime": 24.425,
-          "section": "主歌夹持"
+          "startTime": 43.86,
+          "duration": 1.01,
+          "endTime": 44.87,
+          "section": "手动添加"
         },
         {
-          "id": "n_12",
-          "type": "hold",
-          "label": "夹",
-          "startTime": 25.52,
-          "duration": 2.087,
-          "endTime": 27.607,
-          "section": "副歌长夹"
-        },
-        {
-          "id": "n_13",
-          "type": "hold",
-          "label": "夹",
-          "startTime": 28.56,
-          "duration": 2.087,
-          "endTime": 30.647,
-          "section": "副歌长夹"
-        },
-        {
-          "id": "n_14",
-          "type": "hold",
-          "label": "夹",
-          "startTime": 31.72,
-          "duration": 2.087,
-          "endTime": 33.807,
-          "section": "副歌长夹"
-        },
-        {
-          "id": "n_15",
-          "type": "hold",
-          "label": "夹",
-          "startTime": 34.88,
-          "duration": 2.087,
-          "endTime": 36.967,
-          "section": "副歌长夹"
-        },
-        {
-          "id": "n_16",
-          "type": "tap",
-          "label": "收",
-          "startTime": 37.98,
-          "duration": 0.36,
-          "endTime": 38.34,
-          "section": "鼓点快收"
-        },
-        {
-          "id": "n_17",
-          "type": "tap",
-          "label": "收",
-          "startTime": 38.52,
-          "duration": 0.36,
-          "endTime": 38.88,
-          "section": "鼓点快收"
-        },
-        {
-          "id": "n_18",
-          "type": "hold",
-          "label": "夹",
-          "startTime": 40.06,
-          "duration": 1.565,
-          "endTime": 41.625,
-          "section": "主歌夹持"
-        },
-        {
-          "id": "n_19",
-          "type": "hold",
-          "label": "夹",
-          "startTime": 42.72,
-          "duration": 2.087,
-          "endTime": 44.807,
-          "section": "副歌长夹"
-        },
-        {
-          "id": "n_20",
+          "id": "ybjc-sec2_29",
           "type": "hold",
           "label": "夹",
           "startTime": 45.86,
-          "duration": 2.087,
-          "endTime": 47.947,
+          "duration": 1.07,
+          "endTime": 46.93,
           "section": "副歌长夹"
         },
         {
-          "id": "n_21",
+          "id": "ybjc-sec2_30",
           "type": "hold",
           "label": "夹",
           "startTime": 48.96,
-          "duration": 2.087,
-          "endTime": 51.047,
+          "duration": 1.04,
+          "endTime": 50,
           "section": "副歌长夹"
         },
         {
-          "id": "n_22",
+          "id": "ybjc-sec2_31",
           "type": "hold",
           "label": "夹",
-          "startTime": 52.08,
-          "duration": 2.087,
-          "endTime": 54.167,
+          "startTime": 51.16,
+          "duration": 0.88,
+          "endTime": 52.04,
           "section": "副歌长夹"
         },
         {
-          "id": "n_23",
+          "id": "ybjc-sec2_32",
           "type": "tap",
           "label": "收",
-          "startTime": 55.24,
+          "startTime": 53.24,
           "duration": 0.36,
-          "endTime": 55.6,
+          "endTime": 53.6,
           "section": "鼓点快收"
         },
         {
-          "id": "n_24",
-          "type": "tap",
-          "label": "收",
-          "startTime": 55.7,
-          "duration": 0.36,
-          "endTime": 56.06,
-          "section": "鼓点快收"
-        },
-        {
-          "id": "n_25",
+          "id": "ybjc-sec2_33",
           "type": "hold",
           "label": "夹",
-          "startTime": 57.34,
-          "duration": 1.565,
-          "endTime": 58.905,
-          "section": "主歌夹持"
-        },
-        {
-          "id": "n_26",
-          "type": "hold",
-          "label": "夹",
-          "startTime": 59.9,
-          "duration": 2.087,
-          "endTime": 61.987,
+          "startTime": 55.2,
+          "duration": 1.15,
+          "endTime": 56.35,
           "section": "副歌长夹"
         },
         {
-          "id": "n_27",
+          "id": "ybjc-sec2_34",
           "type": "tap",
           "label": "收",
-          "startTime": 63.08,
+          "startTime": 57.53,
           "duration": 0.36,
-          "endTime": 63.44,
+          "endTime": 57.89,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec2_35",
+          "type": "tap",
+          "label": "收",
+          "startTime": 58.21,
+          "duration": 0.36,
+          "endTime": 58.57,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec2_36",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 59.05,
+          "duration": 2.32,
+          "endTime": 61.37,
+          "section": "手动添加"
+        },
+        {
+          "id": "ybjc-sec2_37",
+          "type": "tap",
+          "label": "收",
+          "startTime": 62.4,
+          "duration": 0.36,
+          "endTime": 62.76,
           "section": "鼓点快收"
         },
         {
-          "id": "n_28",
+          "id": "ybjc-sec2_38",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 63.22,
+          "duration": 1.63,
+          "endTime": 64.85,
+          "section": "主歌夹持"
+        },
+        {
+          "id": "ybjc-sec2_39",
+          "type": "hold",
+          "label": "夹",
+          "startTime": 65.39,
+          "duration": 1.45,
+          "endTime": 66.84,
+          "section": "主歌夹持"
+        },
+        {
+          "id": "ybjc-sec2_40",
           "type": "tap",
           "label": "收",
-          "startTime": 63.56,
+          "startTime": 68.17,
           "duration": 0.36,
-          "endTime": 63.92,
-          "section": "鼓点快收"
+          "endTime": 68.53,
+          "section": "手动添加"
         },
         {
-          "id": "n_29",
-          "type": "hold",
-          "label": "夹",
-          "startTime": 65.14,
-          "duration": 1.565,
-          "endTime": 66.705,
-          "section": "主歌夹持"
-        },
-        {
-          "id": "n_30",
-          "type": "hold",
-          "label": "夹",
-          "startTime": 67.74,
-          "duration": 1.565,
-          "endTime": 69.305,
-          "section": "主歌夹持"
+          "id": "ybjc-sec2_41",
+          "type": "tap",
+          "label": "收",
+          "startTime": 68.63,
+          "duration": 0.36,
+          "endTime": 68.99,
+          "section": "手动添加"
         }
       ]
     },
