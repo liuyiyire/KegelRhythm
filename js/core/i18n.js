@@ -210,13 +210,10 @@ export const I18N = {
     toastPlay: 'Switched: Key Score Mode (Hold screen/Space to clamp)',
     bestFmt: (b) => ` · Best ${b} Pts`,
     songs: {
-      'ybjc-clip': { title: 'YBJC Highlight Clip', artist: 'Original Extract · 0:40-2:00 Beat-Locked', desc: 'Extracted 0:40-2:00 highlight from ybjc.mp4 (111 BPM), drum-onset beat locked.' },
-      'southern-lotus-disco': { title: 'Southern Lotus Morning Groove', artist: 'Original Guzheng Synth · Beat-Locked', desc: '103 BPM morning lotus synth-disco, crisp verse taps and 2.3s chorus holds.' },
-      'southern-radio-march': { title: 'Southern Radio Calisthenics March', artist: 'Original Electro Brass · Precision Beat', desc: '115 BPM community radio exercise march, triple snare lifts and 3.1s sustained holds.' },
-      'monochrome-ballad': { title: 'Black & White Monologue', artist: 'Minimalist Piano · Soothing Follow', desc: 'Lyrical slow piano beat, long clamping and short lifting alternating.' },
-      'moonlight-breath': { title: 'Moonlight Breathing', artist: 'Soft Arpeggio · Entry Relax', desc: 'Gentle arpeggio rhythm, suitable for beginner residents pelvic muscle training.' },
-      'grayscale-pulse': { title: 'Grayscale Pulsation', artist: 'Electronic Beat · Quick Lift', desc: 'Crisp electronic rhythm combining rapid lifting and sustained clamping.' },
-      'still-night-hold': { title: 'Still Night Long Hold', artist: 'Ambient Chord · Deep Endurance', desc: 'Extended sustained holding intervals for deep pelvic floor endurance.' }
+      'ybjc-sec1': { title: 'Section 1 · Eye Exercise Anal Lifting', artist: 'Original 0:40-2:00', desc: 'Section 1 Eye Exercises audio (0:40-2:00), warm-up pelvic rhythm.' },
+      'ybjc-sec2': { title: 'Section 2 · Eye Exercise Anal Lifting', artist: 'Original 2:00-3:11', desc: 'Section 2 Eye Exercises audio (2:00-3:11), crisp alternating holds and lifts.' },
+      'ybjc-sec3': { title: 'Section 3 · Eye Exercise Anal Lifting', artist: 'Original 3:10-4:22', desc: 'Section 3 Eye Exercises audio (3:10-4:22), steady pelvic floor endurance.' },
+      'ybjc-sec4': { title: 'Section 4 · Eye Exercise Anal Lifting', artist: 'Original 4:22-5:38', desc: 'Section 4 Eye Exercises audio (4:22-5:38), finale intensive clamping.' }
     }
   },
 
@@ -318,13 +315,10 @@ export const I18N = {
     toastPlay: 'キー採点モード（画面長押し／Spaceで引き締め）',
     bestFmt: (b) => ` · 最高 ${b} 点`,
     songs: {
-      'ybjc-clip': { title: 'YBJC 厳選パート', artist: '原音抽出 · 0:40-2:00 拍同期', desc: 'ybjc.mp4 の 0:40〜2:00 抜粋（111 BPM）、ドラム起音ロック済み。' },
-      'southern-lotus-disco': { title: '南方蓮池・朝光グルーヴ', artist: 'オリジナル古箏シンセ · 拍同期', desc: '103 BPM 爽快ディスコ、ドラムに合わせた素早い収縮とサビ2.3秒保持。' },
-      'southern-radio-march': { title: '南方全民ラジオ体操マーチ', artist: 'オリジナル電子金管 · 上級ビート', desc: '115 BPM ラジオ体操風マーチ、3連スネア収縮と3.1秒高潮キープ。' },
-      'monochrome-ballad': { title: '白黒モノローグ', artist: 'ミニマルピアノ · 穏やか追従', desc: 'ゆったりとしたピアノ拍子、長引き締めと短収縮の交互構成。' },
-      'moonlight-breath': { title: '月光の呼吸', artist: '柔らかアルペジオ · 入門弛緩', desc: '穏やかなアルペジオで初心者の骨盤底筋訓練に最適。' },
-      'grayscale-pulse': { title: 'グレースケール脈動', artist: '電子ビート · 素早い収縮', desc: 'テンポよく連続引き締めと持続保持を組み合わせた中上級譜面。' },
-      'still-night-hold': { title: '静夜ロングホールド', artist: 'アンビエント和音 · 持久強化', desc: '長時間の持続引き締めに特化した深層持久トレーニング。' }
+      'ybjc-sec1': { title: '第1節 · 目の体操肛門引き締め', artist: '原音 0:40-2:00', desc: '目の体操第1節（0:40-2:00）、穏やかなウォームアップ節奏。' },
+      'ybjc-sec2': { title: '第2節 · 目の体操肛門引き締め', artist: '原音 2:00-3:11', desc: '目の体操第2節（2:00-3:11）、保持と素早い収縮の交互訓練。' },
+      'ybjc-sec3': { title: '第3節 · 目の体操肛門引き締め', artist: '原音 3:10-4:22', desc: '目の体操第3節（3:10-4:22）、骨盤底筋の安定コントロール強化。' },
+      'ybjc-sec4': { title: '第4節 · 目の体操肛門引き締め', artist: '原音 4:22-5:38', desc: '目の体操第4節（4:22-5:38）、仕上げの集中保持パート。' }
     }
   },
 
@@ -426,13 +420,10 @@ export const I18N = {
     toastPlay: 'โหมดกดทำคะแนน (กดค้างหน้าจอหรือ Space เพื่อขมิบ)',
     bestFmt: (b) => ` · สูงสุด ${b} คะแนน`,
     songs: {
-      'ybjc-clip': { title: 'YBJC ช่วงไฮไลต์', artist: 'เสียงต้นฉบับ · 0:40-2:00 ล็อกจังหวะ', desc: 'คัดช่วง 0:40-2:00 จาก ybjc.mp4 (111 BPM) ล็อกจังหวะกลองแม่นยำ' },
-      'southern-lotus-disco': { title: 'จังหวะแสงเช้าสระบัวภาคใต้', artist: 'กู่เจิงซินธ์ต้นฉบับ · ล็อกจังหวะกลอง', desc: '103 BPM ดิสโก้ยามเช้า จังหวะขมิบเร็วตามกลองและขมิบค้าง 2.3 วินาทีช่วงฮุค' },
-      'southern-radio-march': { title: 'มาร์ชกายบริหารวิทยุภาคใต้', artist: 'อิเล็กโทรแตรวงต้นฉบับ · ขั้นสูง', desc: '115 BPM จังหวะกายบริหาร ขมิบเร็ว 3 จังหวะสลับขมิบค้างยาว 3.1 วินาที' },
-      'monochrome-ballad': { title: 'เปียโนขาวดำรำพึง', artist: 'เปียโนมินิมอล · ฝึกตามจังหวะนุ่มนวล', desc: 'จังหวะเปียโนช้าสลับขมิบค้างและขมิบเร็ว เหมาะสำหรับการฝึกประจำวัน' },
-      'moonlight-breath': { title: 'ลมหายใจแสงจันทร์', artist: 'อาร์เปจจิโอเบาๆ · ผ่อนคลายเริ่มต้น', desc: 'ท่วงทำนองอ่อนโยน เหมาะสำหรับประชาชนผู้เริ่มต้นฝึกกล้ามเนื้ออุ้งเชิงกราน' },
-      'grayscale-pulse': { title: 'ชีพจรสีเทา', artist: 'บีทอิเล็กทรอนิกส์ · ขมิบกระชับเร็ว', desc: 'จังหวะกระชับสลับขมิบเร็วและขมิบค้าง เพื่อเสริมความแข็งแรง' },
-      'still-night-hold': { title: 'ค่ำคืนสงบขมิบนาน', artist: 'คอร์ดแอมเบียนต์ · ฝึกความทนทาน', desc: 'เน้นช่วงขมิบค้างระยะยาวเพื่อเพิ่มความทนทานของกล้ามเนื้อชั้นลึก' }
+      'ybjc-sec1': { title: 'ท่าที่ 1 · กายบริหารตาขมิบก้น', artist: 'ต้นฉบับ 0:40-2:00', desc: 'เพลงกายบริหารตาท่าที่ 1 (0:40-2:00) จังหวะอบอุ่นร่างกาย' },
+      'ybjc-sec2': { title: 'ท่าที่ 2 · กายบริหารตาขมิบก้น', artist: 'ต้นฉบับ 2:00-3:11', desc: 'เพลงกายบริหารตาท่าที่ 2 (2:00-3:11) สลับขมิบค้างและขมิบเร็ว' },
+      'ybjc-sec3': { title: 'ท่าที่ 3 · กายบริหารตาขมิบก้น', artist: 'ต้นฉบับ 3:10-4:22', desc: 'เพลงกายบริหารตาท่าที่ 3 (3:10-4:22) ฝึกควบคุมกล้ามเนื้ออุ้งเชิงกราน' },
+      'ybjc-sec4': { title: 'ท่าที่ 4 · กายบริหารตาขมิบก้น', artist: 'ต้นฉบับ 4:22-5:38', desc: 'เพลงกายบริหารตาท่าที่ 4 (4:22-5:38) ช่วงปิดท้ายขมิบค้างเข้มข้น' }
     }
   }
 };

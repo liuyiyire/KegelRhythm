@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 8090;
+const CHARTS_PATH = path.resolve(__dirname, 'assets/music/ybjc-charts.json');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -22,6 +23,39 @@ const MIME = {
 
 const server = http.createServer((req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
+
+  // Local Visual Chart Editor Save API: POST /api/save-charts
+  if (req.method === 'POST' && urlPath === '/api/save-charts') {
+    let body = '';
+    req.on('data', (chunk) => {
+      body += chunk;
+      if (body.length > 5 * 1024 * 1024) {
+        req.destroy();
+      }
+    });
+    req.on('end', () => {
+      try {
+        const parsed = JSON.parse(body);
+        if (!parsed || typeof parsed !== 'object' || !parsed.tracks) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'Invalid chart payload (missing tracks)' }));
+          return;
+        }
+        fs.mkdirSync(path.dirname(CHARTS_PATH), { recursive: true });
+        fs.writeFileSync(CHARTS_PATH, JSON.stringify(parsed, null, 2), 'utf-8');
+        const counts = Object.fromEntries(
+          Object.entries(parsed.tracks).map(([k, v]) => [k, Array.isArray(v.notes) ? v.notes.length : 0])
+        );
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: true, path: 'assets/music/ybjc-charts.json', counts }));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: false, error: String(err.message || err) }));
+      }
+    });
+    return;
+  }
+
   let relPath = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
   const fullPath = path.resolve(__dirname, relPath);
 
@@ -38,11 +72,14 @@ const server = http.createServer((req, res) => {
       return;
     }
     const ext = path.extname(fullPath).toLowerCase();
-    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+    res.writeHead(200, {
+      'Content-Type': MIME[ext] || 'application/octet-stream',
+      'Cache-Control': 'no-cache'
+    });
     res.end(data);
   });
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`KegelRhythm preview running at http://127.0.0.1:${PORT}`);
+  console.log(`KegelRhythm preview & chart editor running at http://127.0.0.1:${PORT}`);
 });

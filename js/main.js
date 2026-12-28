@@ -3,7 +3,7 @@
  * Connects AudioEngine, GameEngine, CanvasRenderer, 4-language Gov i18n,
  * and live clamp-triggered Holy Glow + Language Flip/Overlay.
  */
-import { BUILTIN_SONGS, generateChartFromAudioBuffer } from './core/charts.js';
+import { BUILTIN_SONGS, loadSavedYbjcCharts, generateChartFromAudioBuffer } from './core/charts.js';
 import { AudioEngine } from './core/audioEngine.js';
 import { GameEngine } from './core/gameEngine.js';
 import { FaceSkyFilter, isIOSDevice } from './core/faceSkyFilter.js';
@@ -829,10 +829,15 @@ function tick(nowMs) {
   requestAnimationFrame(tick);
 }
 
-// Initialize default song, Chinese UI, optional silent desktop auto-camera & start render loop
+// Initialize default song, load saved 4-section ybjc-charts.json, Chinese UI & start render loop
 updateStreakText();
 syncCameraUI();
 applyDisplayLanguage('zh');
 selectSong(currentSong, false);
+loadSavedYbjcCharts(songs).then((ok) => {
+  if (ok && engine.state === 'idle') {
+    selectSong(currentSong, false);
+  }
+});
 tryAutoCameraOnLoad();
 requestAnimationFrame(tick);

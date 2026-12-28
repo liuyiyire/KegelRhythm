@@ -1,437 +1,113 @@
 /**
- * Built-in songs, procedural musical arrangements, and Kegel rhythm charts.
- * Pure data module (no DOM dependencies, portable to mini-programs).
+ * Built-in 4-section Eye Exercises (眼保健操) Kegel rhythm tracks
+ * + upgraded browser-side Beat/Onset/BPM auto-charter for custom local audio imports.
  *
- * Note types:
- * - 'hold': Sustained contraction ("夹"), has startBeat and durationBeats.
- * - 'tap':  Quick pulse contraction ("收"), has startBeat (short duration).
+ * All 4 built-in tracks load their latest user-edited beat timings from:
+ *   ./assets/music/ybjc-charts.json
  */
 
-// MIDI note helper -> frequency in Hz
+// MIDI note helper (kept exported for AudioEngine compatibility)
 export function midiToFreq(midi) {
   return 440 * Math.pow(2, (midi - 69) / 12);
 }
 
-/**
- * Generates deterministic note list from structured exercise patterns
- * so each song has musical phrasing (intro -> verse -> chorus -> cooldown).
- */
-function buildChart(bpm, sections) {
-  const secPerBeat = 60 / bpm;
-  const notes = [];
-  let cursorBeat = 0;
-
-  for (const sec of sections) {
-    const startSecBeat = cursorBeat;
-    for (let rep = 0; rep < (sec.repeat || 1); rep++) {
-      for (const step of sec.pattern) {
-        if (step.type === 'hold' || step.type === 'tap') {
-          const startBeat = cursorBeat;
-          const durBeats = step.type === 'hold' ? step.beats : 0.45;
-          notes.push({
-            id: `n_${notes.length}`,
-            type: step.type,
-            label: step.label || (step.type === 'hold' ? '夹' : '收'),
-            startBeat,
-            durationBeats: durBeats,
-            startTime: startBeat * secPerBeat,
-            duration: durBeats * secPerBeat,
-            endTime: (startBeat + durBeats) * secPerBeat,
-            section: sec.name || ''
-          });
-        }
-        cursorBeat += step.advance;
-      }
-    }
-    sec._startBeat = startSecBeat;
-    sec._endBeat = cursorBeat;
-  }
-
-  return {
-    notes,
-    totalBeats: cursorBeat + 4,
-    durationSec: (cursorBeat + 4) * secPerBeat
-  };
-}
-
-// Song definitions
-const RAW_SONGS = [
+// 4 Eye Exercise sections only (all previous demo tracks removed)
+export const BUILTIN_SONGS = [
   {
-    id: 'monochrome-ballad',
-    title: '黑白独白',
-    artist: '极简钢琴 · 舒缓跟练',
-    tag: '音律跟练 · 每日打卡',
-    difficulty: '中',
-    difficultyLevel: 2,
-    bpm: 92,
-    style: 'ballad',
-    description: '抒情慢板钢琴节拍，长夹与短收交替，最贴合日常提肛节律。',
-    // Am - F - C - G (classic emotive ballad progression)
-    chords: [
-      [57, 60, 64, 69],
-      [53, 57, 60, 65],
-      [48, 55, 60, 64],
-      [55, 59, 62, 67]
-    ],
-    melody: [
-      72, 71, 69, 64, 67, 69, 72, 71,
-      69, 67, 65, 64, 62, 64, 67, 64
-    ],
-    sections: [
-      {
-        name: '准备',
-        repeat: 1,
-        pattern: [{ type: 'rest', advance: 4 }]
-      },
-      {
-        name: '热身 · 轻夹',
-        repeat: 2,
-        pattern: [
-          { type: 'hold', beats: 2.0, advance: 4, label: '夹' },
-          { type: 'hold', beats: 2.0, advance: 4, label: '夹' }
-        ]
-      },
-      {
-        name: '主歌 · 律动',
-        repeat: 2,
-        pattern: [
-          { type: 'hold', beats: 2.5, advance: 4, label: '夹' },
-          { type: 'tap', advance: 1.5, label: '收' },
-          { type: 'tap', advance: 2.5, label: '收' },
-          { type: 'hold', beats: 3.0, advance: 4, label: '夹' },
-          { type: 'hold', beats: 1.5, advance: 4, label: '夹' }
-        ]
-      },
-      {
-        name: '副歌 · 进阶强化',
-        repeat: 2,
-        pattern: [
-          { type: 'hold', beats: 3.5, advance: 5, label: '夹' },
-          { type: 'tap', advance: 1, label: '收' },
-          { type: 'tap', advance: 1, label: '收' },
-          { type: 'tap', advance: 2, label: '收' },
-          { type: 'hold', beats: 4.0, advance: 6, label: '夹' },
-          { type: 'tap', advance: 1, label: '收' }
-        ]
-      },
-      {
-        name: '收尾 · 舒缓',
-        repeat: 1,
-        pattern: [
-          { type: 'hold', beats: 3.0, advance: 5, label: '夹' },
-          { type: 'hold', beats: 4.0, advance: 6, label: '夹' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'moonlight-breath',
-    title: '月光呼吸',
-    artist: '新手入门 · 柔和节拍',
-    tag: '音律跟练 · 新手推荐',
+    id: 'ybjc-sec1',
+    title: '第一节 · 眼保健操提肛',
+    artist: '原声 0:40-2:00',
+    tag: '眼保健操 · 第一节',
     difficulty: '易',
     difficultyLevel: 1,
-    bpm: 80,
-    style: 'lofi',
-    description: '温柔的 Lo-Fi 电钢节奏，动作舒缓、放松间隙充足，适合初学者。',
-    // Cmaj7 - Am7 - Fmaj7 - G6
-    chords: [
-      [48, 55, 59, 64],
-      [57, 60, 64, 67],
-      [53, 57, 60, 64],
-      [55, 59, 62, 64]
-    ],
-    melody: [
-      64, 67, 71, 67, 64, 62, 60, 64,
-      65, 69, 72, 69, 67, 64, 62, 60
-    ],
-    sections: [
-      {
-        name: '准备',
-        repeat: 1,
-        pattern: [{ type: 'rest', advance: 4 }]
-      },
-      {
-        name: '基础夹持',
-        repeat: 3,
-        pattern: [
-          { type: 'hold', beats: 2.0, advance: 4, label: '夹' },
-          { type: 'hold', beats: 2.0, advance: 4, label: '夹' }
-        ]
-      },
-      {
-        name: '耐力保持',
-        repeat: 2,
-        pattern: [
-          { type: 'hold', beats: 3.0, advance: 5, label: '夹' },
-          { type: 'hold', beats: 3.0, advance: 5, label: '夹' },
-          { type: 'tap', advance: 2, label: '收' }
-        ]
-      },
-      {
-        name: '放松收尾',
-        repeat: 1,
-        pattern: [
-          { type: 'hold', beats: 2.5, advance: 5, label: '夹' },
-          { type: 'hold', beats: 2.5, advance: 5, label: '夹' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'pulse-grid',
-    title: '灰阶脉动',
-    artist: '极简电子 · 快慢交替',
-    tag: '音律跟练 · 进阶挑战',
-    difficulty: '难',
-    difficultyLevel: 3,
-    bpm: 112,
-    style: 'minimal',
-    description: '高密度极简电子节拍，快收连击与深度长夹交替，强化爆发与耐力。',
-    // Dm - Bb - F - C
-    chords: [
-      [50, 57, 60, 65],
-      [46, 53, 58, 62],
-      [53, 57, 60, 65],
-      [48, 55, 60, 64]
-    ],
-    melody: [
-      62, 65, 69, 65, 70, 69, 65, 62,
-      65, 69, 72, 69, 67, 64, 60, 64
-    ],
-    sections: [
-      {
-        name: '准备',
-        repeat: 1,
-        pattern: [{ type: 'rest', advance: 4 }]
-      },
-      {
-        name: '节拍唤醒',
-        repeat: 2,
-        pattern: [
-          { type: 'tap', advance: 1, label: '收' },
-          { type: 'tap', advance: 1, label: '收' },
-          { type: 'hold', beats: 2.0, advance: 4, label: '夹' },
-          { type: 'tap', advance: 2, label: '收' }
-        ]
-      },
-      {
-        name: '高频连击',
-        repeat: 2,
-        pattern: [
-          { type: 'tap', advance: 1, label: '收' },
-          { type: 'tap', advance: 1, label: '收' },
-          { type: 'tap', advance: 1, label: '收' },
-          { type: 'tap', advance: 2, label: '收' },
-          { type: 'hold', beats: 3.5, advance: 5, label: '夹' },
-          { type: 'tap', advance: 1, label: '收' },
-          { type: 'tap', advance: 1, label: '收' },
-          { type: 'hold', beats: 2.5, advance: 4, label: '夹' }
-        ]
-      },
-      {
-        name: '巅峰持久',
-        repeat: 2,
-        pattern: [
-          { type: 'hold', beats: 5.0, advance: 7, label: '夹' },
-          { type: 'tap', advance: 1, label: '收' },
-          { type: 'tap', advance: 1, label: '收' },
-          { type: 'tap', advance: 1, label: '收' },
-          { type: 'hold', beats: 4.0, advance: 6, label: '夹' }
-        ]
-      },
-      {
-        name: '缓释',
-        repeat: 1,
-        pattern: [
-          { type: 'hold', beats: 3.0, advance: 5, label: '夹' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'deep-zen',
-    title: '静夜长持',
-    artist: '氛围冥想 · 耐力专练',
-    tag: '音律跟练 · 耐力模式',
-    difficulty: '易',
-    difficultyLevel: 1,
-    bpm: 72,
-    style: 'ambient',
-    description: '深沉空灵的极简长音，专注 4~6 秒深度提肛与等长完全放松。',
-    // Em9 - Cmaj7 - G - Dsus4
-    chords: [
-      [52, 59, 62, 66],
-      [48, 55, 59, 64],
-      [55, 59, 62, 67],
-      [50, 57, 62, 67]
-    ],
-    melody: [
-      66, 64, 62, 59, 64, 62, 59, 55,
-      67, 66, 62, 59, 62, 64, 66, 62
-    ],
-    sections: [
-      {
-        name: '深呼吸准备',
-        repeat: 1,
-        pattern: [{ type: 'rest', advance: 4 }]
-      },
-      {
-        name: '深度耐力',
-        repeat: 5,
-        pattern: [
-          { type: 'hold', beats: 4.5, advance: 8, label: '夹' }
-        ]
-      },
-      {
-        name: '终末保持',
-        repeat: 1,
-        pattern: [
-          { type: 'hold', beats: 6.0, advance: 9, label: '夹' }
-        ]
-      }
-    ]
-  }
-];
-
-// Curated audio tracks with offline millisecond-accurate beat-locked charts
-const CURATED_AUDIO_SONGS = [
-  {
-    id: 'ybjc-clip',
-    title: 'YBJC 精选段',
-    artist: '原声截取 · 0:40-2:00 锁拍',
-    tag: '默认推荐 · 精准锁拍',
-    difficulty: '中',
-    difficultyLevel: 2,
     bpm: 111,
     style: 'audio',
-    audioUrl: './assets/music/ybjc-clip.mp3',
-    description: '提取自 ybjc.mp4 0:40-2:00 精华段落（111 BPM），鼓点起音精准锁拍，高潮长夹配合圣光曲线。',
+    audioUrl: './assets/music/ybjc-sec1.mp3',
+    description: '第一节眼保健操原声（0:40-2:00），舒缓入拍，适合作为每日热身提肛节律。',
     durationSec: 80.0,
     isCustom: false,
-    notes: [
-      { id: 'yb_0', type: 'hold', label: '夹', startTime: 2.82, duration: 1.622, endTime: 4.442, section: '主歌夹持' },
-      { id: 'yb_1', type: 'tap', label: '收', startTime: 5.56, duration: 0.36, endTime: 5.92, section: '鼓点快收' },
-      { id: 'yb_2', type: 'tap', label: '收', startTime: 6.08, duration: 0.36, endTime: 6.44, section: '鼓点快收' },
-      { id: 'yb_3', type: 'hold', label: '夹', startTime: 7.7, duration: 2.162, endTime: 9.862, section: '副歌长夹' },
-      { id: 'yb_4', type: 'hold', label: '夹', startTime: 10.98, duration: 1.622, endTime: 12.602, section: '主歌夹持' },
-      { id: 'yb_5', type: 'hold', label: '夹', startTime: 13.64, duration: 2.162, endTime: 15.802, section: '副歌长夹' },
-      { id: 'yb_6', type: 'hold', label: '夹', startTime: 16.92, duration: 1.622, endTime: 18.542, section: '主歌夹持' },
-      { id: 'yb_7', type: 'hold', label: '夹', startTime: 19.64, duration: 1.622, endTime: 21.262, section: '主歌夹持' },
-      { id: 'yb_8', type: 'hold', label: '夹', startTime: 22.3, duration: 2.162, endTime: 24.462, section: '副歌长夹' },
-      { id: 'yb_9', type: 'hold', label: '夹', startTime: 25.52, duration: 1.622, endTime: 27.142, section: '主歌夹持' },
-      { id: 'yb_10', type: 'hold', label: '夹', startTime: 28.24, duration: 2.162, endTime: 30.402, section: '副歌长夹' },
-      { id: 'yb_11', type: 'hold', label: '夹', startTime: 31.52, duration: 2.162, endTime: 33.682, section: '副歌长夹' },
-      { id: 'yb_12', type: 'hold', label: '夹', startTime: 34.76, duration: 2.162, endTime: 36.922, section: '副歌长夹' },
-      { id: 'yb_13', type: 'hold', label: '夹', startTime: 37.98, duration: 2.162, endTime: 40.142, section: '副歌长夹' },
-      { id: 'yb_14', type: 'tap', label: '收', startTime: 41.24, duration: 0.36, endTime: 41.6, section: '鼓点快收' },
-      { id: 'yb_15', type: 'tap', label: '收', startTime: 41.76, duration: 0.36, endTime: 42.12, section: '鼓点快收' },
-      { id: 'yb_16', type: 'hold', label: '夹', startTime: 43.34, duration: 1.622, endTime: 44.962, section: '主歌夹持' },
-      { id: 'yb_17', type: 'hold', label: '夹', startTime: 46.12, duration: 1.622, endTime: 47.742, section: '主歌夹持' },
-      { id: 'yb_18', type: 'hold', label: '夹', startTime: 48.76, duration: 2.162, endTime: 50.922, section: '副歌长夹' },
-      { id: 'yb_19', type: 'hold', label: '夹', startTime: 51.98, duration: 1.622, endTime: 53.602, section: '主歌夹持' },
-      { id: 'yb_20', type: 'hold', label: '夹', startTime: 54.72, duration: 1.622, endTime: 56.342, section: '主歌夹持' },
-      { id: 'yb_21', type: 'hold', label: '夹', startTime: 57.4, duration: 2.162, endTime: 59.562, section: '副歌长夹' },
-      { id: 'yb_22', type: 'hold', label: '夹', startTime: 60.72, duration: 1.622, endTime: 62.342, section: '主歌夹持' },
-      { id: 'yb_23', type: 'hold', label: '夹', startTime: 63.36, duration: 2.162, endTime: 65.522, section: '副歌长夹' },
-      { id: 'yb_24', type: 'hold', label: '夹', startTime: 66.58, duration: 2.162, endTime: 68.742, section: '副歌长夹' },
-      { id: 'yb_25', type: 'hold', label: '夹', startTime: 69.86, duration: 2.162, endTime: 72.022, section: '副歌长夹' },
-      { id: 'yb_26', type: 'hold', label: '夹', startTime: 73.06, duration: 1.622, endTime: 74.682, section: '主歌夹持' }
-    ]
+    notes: []
   },
   {
-    id: 'southern-lotus-disco',
-    title: '南方荷塘晨光律动',
-    artist: '原创古筝合成器 · 精编鼓点',
-    tag: '官方原声 · 精准锁拍',
+    id: 'ybjc-sec2',
+    title: '第二节 · 眼保健操提肛',
+    artist: '原声 2:00-3:11',
+    tag: '眼保健操 · 第二节',
     difficulty: '中',
     difficultyLevel: 2,
-    bpm: 103,
-    style: 'audio',
-    audioUrl: './assets/music/southern-lotus-disco.mp3',
-    description: '103 BPM 荷塘晨光合成器舞曲，主歌快收踩鼓点、副歌 2.3 秒长夹触发满额圣光。',
-    durationSec: 60.03,
-    isCustom: false,
-    notes: [
-      { id: 'ld_0', type: 'hold', label: '夹', startTime: 2.76, duration: 1.748, endTime: 4.508, section: '主歌夹持' },
-      { id: 'ld_1', type: 'tap', label: '收', startTime: 5.66, duration: 0.36, endTime: 6.02, section: '鼓点快收' },
-      { id: 'ld_2', type: 'tap', label: '收', startTime: 6.24, duration: 0.36, endTime: 6.6, section: '鼓点快收' },
-      { id: 'ld_3', type: 'hold', label: '夹', startTime: 7.96, duration: 1.748, endTime: 9.708, section: '主歌夹持' },
-      { id: 'ld_4', type: 'hold', label: '夹', startTime: 10.86, duration: 1.748, endTime: 12.608, section: '主歌夹持' },
-      { id: 'ld_5', type: 'tap', label: '收', startTime: 13.74, duration: 0.36, endTime: 14.1, section: '鼓点快收' },
-      { id: 'ld_6', type: 'tap', label: '收', startTime: 14.32, duration: 0.36, endTime: 14.68, section: '鼓点快收' },
-      { id: 'ld_7', type: 'hold', label: '夹', startTime: 16.12, duration: 1.748, endTime: 17.868, section: '主歌夹持' },
-      { id: 'ld_8', type: 'hold', label: '夹', startTime: 19.06, duration: 2.33, endTime: 21.39, section: '副歌长夹' },
-      { id: 'ld_9', type: 'hold', label: '夹', startTime: 22.54, duration: 2.33, endTime: 24.87, section: '副歌长夹' },
-      { id: 'ld_10', type: 'hold', label: '夹', startTime: 26.0, duration: 2.33, endTime: 28.33, section: '副歌长夹' },
-      { id: 'ld_11', type: 'hold', label: '夹', startTime: 29.48, duration: 2.33, endTime: 31.81, section: '副歌长夹' },
-      { id: 'ld_12', type: 'hold', label: '夹', startTime: 33.0, duration: 2.33, endTime: 35.33, section: '副歌长夹' },
-      { id: 'ld_13', type: 'hold', label: '夹', startTime: 36.52, duration: 2.33, endTime: 38.85, section: '副歌长夹' },
-      { id: 'ld_14', type: 'hold', label: '夹', startTime: 40.0, duration: 2.33, endTime: 42.33, section: '副歌长夹' },
-      { id: 'ld_15', type: 'hold', label: '夹', startTime: 43.5, duration: 2.33, endTime: 45.83, section: '副歌长夹' },
-      { id: 'ld_16', type: 'hold', label: '夹', startTime: 47.04, duration: 2.33, endTime: 49.37, section: '副歌长夹' },
-      { id: 'ld_17', type: 'hold', label: '夹', startTime: 50.52, duration: 2.33, endTime: 52.85, section: '副歌长夹' },
-      { id: 'ld_18', type: 'hold', label: '夹', startTime: 53.98, duration: 2.33, endTime: 56.31, section: '副歌长夹' }
-    ]
-  },
-  {
-    id: 'southern-radio-march',
-    title: '南方全民广播节拍操',
-    artist: '原创电声铜管 · 进阶卡点',
-    tag: '官方原声 · 高能强化',
-    difficulty: '难',
-    difficultyLevel: 3,
     bpm: 115,
     style: 'audio',
-    audioUrl: './assets/music/southern-radio-march.mp3',
-    description: '115 BPM 复古广播体操电子进行曲，三连军鼓快收搭配 3.1 秒高潮长夹，酣畅练透。',
-    durationSec: 60.03,
+    audioUrl: './assets/music/ybjc-sec2.mp3',
+    description: '第二节眼保健操原声（2:00-3:11），节拍明快，夹持与快收交替进行。',
+    durationSec: 71.0,
     isCustom: false,
-    notes: [
-      { id: 'rm_0', type: 'hold', label: '夹', startTime: 2.88, duration: 3.13, endTime: 6.01, section: '副歌长夹' },
-      { id: 'rm_1', type: 'tap', label: '收', startTime: 7.06, duration: 0.36, endTime: 7.42, section: '鼓点快收' },
-      { id: 'rm_2', type: 'tap', label: '收', startTime: 7.58, duration: 0.36, endTime: 7.94, section: '鼓点快收' },
-      { id: 'rm_3', type: 'tap', label: '收', startTime: 8.1, duration: 0.36, endTime: 8.46, section: '鼓点快收' },
-      { id: 'rm_4', type: 'hold', label: '夹', startTime: 9.66, duration: 2.087, endTime: 11.747, section: '主歌夹持' },
-      { id: 'rm_5', type: 'hold', label: '夹', startTime: 12.8, duration: 2.087, endTime: 14.887, section: '主歌夹持' },
-      { id: 'rm_6', type: 'tap', label: '收', startTime: 15.92, duration: 0.36, endTime: 16.28, section: '鼓点快收' },
-      { id: 'rm_7', type: 'tap', label: '收', startTime: 16.44, duration: 0.36, endTime: 16.8, section: '鼓点快收' },
-      { id: 'rm_8', type: 'tap', label: '收', startTime: 16.96, duration: 0.36, endTime: 17.32, section: '鼓点快收' },
-      { id: 'rm_9', type: 'hold', label: '夹', startTime: 18.54, duration: 2.087, endTime: 20.627, section: '主歌夹持' },
-      { id: 'rm_10', type: 'hold', label: '夹', startTime: 21.66, duration: 2.087, endTime: 23.747, section: '主歌夹持' },
-      { id: 'rm_11', type: 'tap', label: '收', startTime: 24.84, duration: 0.36, endTime: 25.2, section: '鼓点快收' },
-      { id: 'rm_12', type: 'tap', label: '收', startTime: 25.36, duration: 0.36, endTime: 25.72, section: '鼓点快收' },
-      { id: 'rm_13', type: 'tap', label: '收', startTime: 25.88, duration: 0.36, endTime: 26.24, section: '鼓点快收' },
-      { id: 'rm_14', type: 'hold', label: '夹', startTime: 27.44, duration: 2.087, endTime: 29.527, section: '主歌夹持' },
-      { id: 'rm_15', type: 'hold', label: '夹', startTime: 30.54, duration: 3.13, endTime: 33.67, section: '副歌长夹' },
-      { id: 'rm_16', type: 'tap', label: '收', startTime: 34.7, duration: 0.36, endTime: 35.06, section: '鼓点快收' },
-      { id: 'rm_17', type: 'tap', label: '收', startTime: 35.2, duration: 0.36, endTime: 35.56, section: '鼓点快收' },
-      { id: 'rm_18', type: 'tap', label: '收', startTime: 35.72, duration: 0.36, endTime: 36.08, section: '鼓点快收' },
-      { id: 'rm_19', type: 'hold', label: '夹', startTime: 37.28, duration: 2.087, endTime: 39.367, section: '主歌夹持' },
-      { id: 'rm_20', type: 'hold', label: '夹', startTime: 40.4, duration: 2.087, endTime: 42.487, section: '主歌夹持' },
-      { id: 'rm_21', type: 'hold', label: '夹', startTime: 43.54, duration: 3.13, endTime: 46.67, section: '副歌长夹' },
-      { id: 'rm_22', type: 'hold', label: '夹', startTime: 47.74, duration: 3.13, endTime: 50.87, section: '副歌长夹' },
-      { id: 'rm_23', type: 'hold', label: '夹', startTime: 51.9, duration: 3.13, endTime: 55.03, section: '副歌长夹' },
-      { id: 'rm_24', type: 'tap', label: '收', startTime: 56.1, duration: 0.36, endTime: 56.46, section: '鼓点快收' },
-      { id: 'rm_25', type: 'tap', label: '收', startTime: 56.62, duration: 0.36, endTime: 56.98, section: '鼓点快收' },
-      { id: 'rm_26', type: 'tap', label: '收', startTime: 57.14, duration: 0.36, endTime: 57.5, section: '鼓点快收' }
-    ]
+    notes: []
+  },
+  {
+    id: 'ybjc-sec3',
+    title: '第三节 · 眼保健操提肛',
+    artist: '原声 3:10-4:22',
+    tag: '眼保健操 · 第三节',
+    difficulty: '中',
+    difficultyLevel: 2,
+    bpm: 115,
+    style: 'audio',
+    audioUrl: './assets/music/ybjc-sec3.mp3',
+    description: '第三节眼保健操原声（3:10-4:22），节奏连贯，强化盆底肌稳定控力。',
+    durationSec: 72.0,
+    isCustom: false,
+    notes: []
+  },
+  {
+    id: 'ybjc-sec4',
+    title: '第四节 · 眼保健操提肛',
+    artist: '原声 4:22-5:38',
+    tag: '眼保健操 · 第四节',
+    difficulty: '难',
+    difficultyLevel: 3,
+    bpm: 111,
+    style: 'audio',
+    audioUrl: './assets/music/ybjc-sec4.mp3',
+    description: '第四节眼保健操原声（4:22-5:38），收官强化段落，配合长夹触发满额圣光。',
+    durationSec: 76.0,
+    isCustom: false,
+    notes: []
   }
 ];
 
-export const BUILTIN_SONGS = [
-  ...CURATED_AUDIO_SONGS,
-  ...RAW_SONGS.map((song) => {
-    const built = buildChart(song.bpm, song.sections);
-    return {
-      ...song,
-      notes: built.notes,
-      totalBeats: built.totalBeats,
-      durationSec: built.durationSec,
-      isCustom: false
-    };
-  })
-];
+/**
+ * Loads the latest saved beat charts from ./assets/music/ybjc-charts.json
+ * and applies them to the matching songs in-place.
+ */
+export async function loadSavedYbjcCharts(songsList) {
+  try {
+    const res = await fetch(`./assets/music/ybjc-charts.json?v=${Date.now()}`, { cache: 'no-cache' });
+    if (!res.ok) return false;
+    const data = await res.json();
+    const tracks = data && data.tracks ? data.tracks : {};
+    for (const song of songsList) {
+      const saved = tracks[song.id];
+      if (!saved) continue;
+      if (Array.isArray(saved.notes)) {
+        song.notes = saved.notes.map((n, idx) => ({
+          id: n.id || `${song.id}_${idx}`,
+          type: n.type === 'tap' ? 'tap' : 'hold',
+          label: n.label || (n.type === 'tap' ? '收' : '夹'),
+          startTime: Number(n.startTime) || 0,
+          duration: Number(n.duration) || (n.type === 'tap' ? 0.36 : 1.5),
+          endTime: Number(n.endTime) || ((Number(n.startTime) || 0) + (Number(n.duration) || 0.36)),
+          section: n.section || song.title
+        }));
+      }
+      if (saved.bpm) song.bpm = Number(saved.bpm) || song.bpm;
+      if (saved.durationSec) song.durationSec = Number(saved.durationSec) || song.durationSec;
+    }
+    return true;
+  } catch (err) {
+    console.warn('Could not load ybjc-charts.json:', err);
+    return false;
+  }
+}
 
 /**
  * Upgraded Musical Beat/Onset/BPM Auto-Charter for any local AudioBuffer:
@@ -447,14 +123,12 @@ export function generateChartFromAudioBuffer(audioBuffer, fileName, difficulty =
   const ch1 = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : null;
   const sr = audioBuffer.sampleRate;
 
-  // Step 1: 20ms hop (50 Hz) dual-band energy envelope (low-pass kick ~180Hz + full band)
   const hopSec = 0.02;
   const hopSamples = Math.max(64, Math.floor(sr * hopSec));
   const frameCount = Math.floor((duration * sr) / hopSamples);
   const lowEnergy = new Float32Array(frameCount);
   const fullEnergy = new Float32Array(frameCount);
 
-  // 1-pole low-pass coefficient for ~180 Hz kick/bass isolation
   const lpAlpha = Math.min(0.95, (2 * Math.PI * 180) / (sr + 2 * Math.PI * 180));
   let lpState = 0;
 
@@ -475,7 +149,6 @@ export function generateChartFromAudioBuffer(audioBuffer, fileName, difficulty =
     lowEnergy[f] = Math.sqrt(sumLow / Math.max(1, count));
   }
 
-  // Step 2: Half-wave rectified onset flux + local adaptive baseline subtraction
   const rawOnset = new Float32Array(frameCount);
   for (let f = 1; f < frameCount; f++) {
     const dLow = Math.max(0, lowEnergy[f] - lowEnergy[f - 1]);
@@ -484,7 +157,7 @@ export function generateChartFromAudioBuffer(audioBuffer, fileName, difficulty =
   }
 
   const onset = new Float32Array(frameCount);
-  const winRad = 16; // +/- 320ms adaptive mean
+  const winRad = 16;
   for (let f = 0; f < frameCount; f++) {
     let sum = 0;
     const lo = Math.max(0, f - winRad);
@@ -494,7 +167,6 @@ export function generateChartFromAudioBuffer(audioBuffer, fileName, difficulty =
     onset[f] = Math.max(0, rawOnset[f] - localMean * 1.12);
   }
 
-  // Step 3: Weighted autocorrelation BPM detection in [76, 148] BPM
   const minLag = Math.floor(60 / 148 / hopSec);
   const maxLag = Math.ceil(60 / 76 / hopSec);
   const sampleLimit = Math.min(frameCount, Math.floor(90 / hopSec));
@@ -524,7 +196,6 @@ export function generateChartFromAudioBuffer(audioBuffer, fileName, difficulty =
   const detectedBpm = Math.max(76, Math.min(148, Math.round(60 / (bestLag * hopSec))));
   const beatSec = 60 / detectedBpm;
 
-  // Step 4: Lock beat-grid phase offset (0 .. beatSec) maximizing onset hits on beats
   const phaseSteps = 24;
   let bestPhase = 0;
   let bestPhaseScore = -1;
@@ -570,7 +241,6 @@ export function generateChartFromAudioBuffer(audioBuffer, fileName, difficulty =
     return Math.round(bestF * hopSec * 1000) / 1000;
   };
 
-  // Step 5: Place beat-locked holds & quick pulses following musical energy & Kegel safety pacing
   const cfg = {
     '易': { holdBeats: [3, 4], restBeats: 3, tapRate: 0.22, minRestSec: 1.4 },
     '中': { holdBeats: [3, 4], restBeats: 2, tapRate: 0.36, minRestSec: 1.05 },

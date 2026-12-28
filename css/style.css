@@ -173,7 +173,19 @@ body {
 
 .status-dot {
   font-style: normal;
-  color: #5cf28c;
+  display: inline-block;
+  animation: govPoliceBlink 0.72s steps(2, end) infinite;
+}
+
+@keyframes govPoliceBlink {
+  0% {
+    color: #2ca3ff;
+    text-shadow: 0 0 6px rgba(44, 163, 255, 0.95), 0 0 10px rgba(44, 163, 255, 0.72);
+  }
+  50% {
+    color: #ff2626;
+    text-shadow: 0 0 6px rgba(255, 38, 38, 0.95), 0 0 10px rgba(255, 38, 38, 0.72);
+  }
 }
 
 /* Tier 2: Informatization Platform masthead */
