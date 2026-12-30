@@ -154,6 +154,7 @@
         <div class="footer-ops">
           <span class="streak-text" id="streakPill">已连续参训打卡 0 天</span>
           <div class="footer-links">
+            <button class="footer-link-btn footer-link-import" id="btnFooterImport" type="button">[ 导入音轨 ]</button>
             <button class="footer-link-btn" id="btnFooterInfo" type="button">[ 项目信息 ]</button>
             <button class="footer-link-btn" id="btnRestart" type="button">[ 重新训练 ]</button>
           </div>
@@ -238,13 +239,11 @@
             <button class="close-btn" id="btnCloseSongs" type="button" aria-label="关闭">✕</button>
           </div>
 
-          <div class="song-list" id="songList"></div>
-
-          <div class="custom-import-box">
+          <div class="custom-import-box" id="customImportBox">
             <div class="import-row">
               <div>
-                <div class="import-title" id="importTitle">导入本地音乐 (MP3 / WAV / OGG)</div>
-                <div class="import-desc" id="importDesc">居民端本地解码，不上传服务器，按难度自动配拍</div>
+                <div class="import-title" id="importTitle">自选音轨导入（音频 / 相册视频抽音轨）</div>
+                <div class="import-desc" id="importDesc">仅在本地设备解码并保存，不上传服务器，自动检测鼓点生成节拍</div>
               </div>
               <select id="importDifficulty" class="mono-select" aria-label="导入谱面难度">
                 <option value="易">难度：易</option>
@@ -252,11 +251,63 @@
                 <option value="难">难度：难</option>
               </select>
             </div>
-            <label class="import-btn" for="audioFileInput">
-              <span id="importBtnLabel">选择音频文件并生成训练谱面</span>
-              <input type="file" id="audioFileInput" accept="audio/*" hidden />
-            </label>
+
+            <div class="import-btn-group">
+              <label class="import-btn import-btn-audio" for="audioFileInput">
+                <span id="importBtnLabel">选择本地音频</span>
+                <input type="file" id="audioFileInput" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg,.flac" hidden />
+              </label>
+              <label class="import-btn import-btn-video" for="videoFileInput">
+                <span id="importVideoBtnLabel">相册视频抽音轨</span>
+                <input type="file" id="videoFileInput" accept="video/*,.mp4,.mov,.m4v,.webm" hidden />
+              </label>
+            </div>
+
+            <div class="import-status hidden" id="importStatus" role="status" aria-live="polite"></div>
+
+            <!-- Auto-generated Rhythm Preview Card -->
+            <div class="custom-preview-panel hidden" id="customPreviewPanel">
+              <div class="preview-head">
+                <div class="preview-title-wrap">
+                  <span class="custom-badge" id="previewSourceBadge">本地音轨</span>
+                  <strong class="preview-track-name" id="previewTrackName">--</strong>
+                </div>
+                <span class="preview-meta" id="previewTrackMeta">-- BPM · 0:00</span>
+              </div>
+
+              <canvas id="previewWaveCanvas" class="preview-wave-canvas" width="320" height="58" aria-label="自动生成节奏波形预览"></canvas>
+
+              <div class="preview-legend">
+                <span><i class="legend-dot legend-hold"></i><em id="previewHoldCount">长夹 0 次</em></span>
+                <span><i class="legend-dot legend-tap"></i><em id="previewTapCount">快收 0 次</em></span>
+                <span class="preview-save-hint" id="previewSaveHint">已存本机</span>
+              </div>
+
+              <div class="preview-controls">
+                <div class="preview-ctrl-row">
+                  <span class="preview-ctrl-label" id="previewDiffLabel">强度：</span>
+                  <div class="preview-seg" id="previewDiffSeg" role="group" aria-label="节奏强度">
+                    <button type="button" class="seg-btn" data-diff="易">易</button>
+                    <button type="button" class="seg-btn is-active" data-diff="中">中</button>
+                    <button type="button" class="seg-btn" data-diff="难">难</button>
+                  </div>
+                </div>
+                <div class="preview-ctrl-row">
+                  <span class="preview-ctrl-label" id="previewTempoLabel">节拍：</span>
+                  <div class="preview-seg" id="previewTempoSeg" role="group" aria-label="节拍倍率">
+                    <button type="button" class="seg-btn" data-scale="0.5">0.5×</button>
+                    <button type="button" class="seg-btn is-active" data-scale="1">1×</button>
+                    <button type="button" class="seg-btn" data-scale="1.5">1.5×</button>
+                  </div>
+                </div>
+              </div>
+
+              <button class="btn-primary preview-start-btn" id="btnStartCustomPreview" type="button">立即按此节奏开始提肛</button>
+            </div>
           </div>
+
+          <div class="song-list-heading" id="songListHeading">训练曲目列表（点击切换）</div>
+          <div class="song-list" id="songList"></div>
         </div>
       </section>
 

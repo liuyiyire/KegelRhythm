@@ -4,6 +4,7 @@
  * and live clamp-triggered Holy Glow + Language Flip/Overlay.
  */
 import { BUILTIN_SONGS, loadSavedYbjcCharts, generateChartFromAudioBuffer } from './core/charts.js';
+import { saveCustomTrack, loadAllCustomTracks, deleteCustomTrack } from './core/customTrackStore.js';
 import { AudioEngine } from './core/audioEngine.js';
 import { GameEngine } from './core/gameEngine.js';
 import { FaceSkyFilter, isIOSDevice } from './core/faceSkyFilter.js';
@@ -87,6 +88,7 @@ const iconPause = document.getElementById('iconPause');
 const iconPlay = document.getElementById('iconPlay');
 const btnRestart = document.getElementById('btnRestart');
 const btnProjectInfo = document.getElementById('btnProjectInfo');
+const btnFooterImport = document.getElementById('btnFooterImport');
 const btnFooterInfo = document.getElementById('btnFooterInfo');
 const infoModal = document.getElementById('infoModal');
 const btnCloseInfo = document.getElementById('btnCloseInfo');
@@ -106,12 +108,30 @@ const songModal = document.getElementById('songModal');
 const songModalEyebrow = document.getElementById('songModalEyebrow');
 const songModalTitle = document.getElementById('songModalTitle');
 const songModalDesc = document.getElementById('songModalDesc');
+const songListHeading = document.getElementById('songListHeading');
 const songListEl = document.getElementById('songList');
+const customImportBox = document.getElementById('customImportBox');
 const importTitle = document.getElementById('importTitle');
 const importDesc = document.getElementById('importDesc');
 const audioFileInput = document.getElementById('audioFileInput');
+const videoFileInput = document.getElementById('videoFileInput');
 const importDifficulty = document.getElementById('importDifficulty');
 const importBtnLabel = document.getElementById('importBtnLabel');
+const importVideoBtnLabel = document.getElementById('importVideoBtnLabel');
+const importStatus = document.getElementById('importStatus');
+const customPreviewPanel = document.getElementById('customPreviewPanel');
+const previewSourceBadge = document.getElementById('previewSourceBadge');
+const previewTrackName = document.getElementById('previewTrackName');
+const previewTrackMeta = document.getElementById('previewTrackMeta');
+const previewWaveCanvas = document.getElementById('previewWaveCanvas');
+const previewHoldCount = document.getElementById('previewHoldCount');
+const previewTapCount = document.getElementById('previewTapCount');
+const previewSaveHint = document.getElementById('previewSaveHint');
+const previewDiffLabel = document.getElementById('previewDiffLabel');
+const previewTempoLabel = document.getElementById('previewTempoLabel');
+const previewDiffSeg = document.getElementById('previewDiffSeg');
+const previewTempoSeg = document.getElementById('previewTempoSeg');
+const btnStartCustomPreview = document.getElementById('btnStartCustomPreview');
 
 const pauseModal = document.getElementById('pauseModal');
 const pauseEyebrow = document.getElementById('pauseEyebrow');
@@ -152,6 +172,7 @@ const renderer = new CanvasRenderer(canvas);
 
 const songs = [...BUILTIN_SONGS];
 let currentSong = songs[0];
+let previewCustomSong = null;
 let activePointerId = null;
 let lastFrameMs = performance.now();
 let toastTimer = null;
@@ -415,9 +436,10 @@ function applyZoneLanguage(index, lang, animate = true) {
       if (sloganText) sloganText.textContent = pack.slogans[sloganIdx % pack.slogans.length];
       if (animate) pulseZone(sloganBar);
       break;
-    case 11: // Footer Ops Row (Check-in streak + Info/Restart links)
+    case 11: // Footer Ops Row (Check-in streak + Import/Info/Restart links)
       setZoneAttr(zoneFooterOps, lang);
       streakPill.textContent = pack.streakDays(engine.stats.streakDays || 0);
+      if (btnFooterImport) btnFooterImport.textContent = pack.footerImport;
       if (btnFooterInfo) btnFooterInfo.textContent = pack.footerInfo;
       btnRestart.textContent = pack.footerRestart;
       if (animate) pulseZone(zoneFooterOps);
@@ -456,9 +478,17 @@ function updateModalTranslations(lang) {
   if (songModalEyebrow) songModalEyebrow.textContent = pack.songModalEyebrow;
   if (songModalTitle) songModalTitle.textContent = pack.songModalTitle;
   if (songModalDesc) songModalDesc.textContent = pack.songModalDesc;
+  if (songListHeading) songListHeading.textContent = pack.songListHeading;
   if (importTitle) importTitle.textContent = pack.importTitle;
   if (importDesc) importDesc.textContent = pack.importDesc;
-  importBtnLabel.textContent = pack.importBtn;
+  if (importBtnLabel) importBtnLabel.textContent = pack.importBtn;
+  if (importVideoBtnLabel) importVideoBtnLabel.textContent = pack.importVideoBtn;
+  if (previewDiffLabel) previewDiffLabel.textContent = pack.previewDiffLabel;
+  if (previewTempoLabel) previewTempoLabel.textContent = pack.previewTempoLabel;
+  if (btnStartCustomPreview) btnStartCustomPreview.textContent = pack.previewStartBtn;
+  if (previewCustomSong && customPreviewPanel && !customPreviewPanel.classList.contains('hidden')) {
+    renderCustomPreview(previewCustomSong);
+  }
 
   if (pauseEyebrow) pauseEyebrow.textContent = pack.pauseEyebrow;
   if (pauseTitle) pauseTitle.textContent = pack.pauseTitle;
@@ -702,7 +732,7 @@ async function startRun() {
   audio.ensureContext();
   ensureDefaultCameraOnStart();
 
-  if (currentSong && currentSong.audioUrl && !currentSong.audioBuffer) {
+  if (currentSong && !currentSong.audioBuffer && (currentSong.audioUrl || currentSong.sourceBlob)) {
     showToast(activeLang === 'en' ? 'Loading audio track...' : '正在加载配乐音频...', 1800);
     try {
       await audio.ensureSongLoaded(currentSong);
@@ -793,37 +823,295 @@ function showResultModal(summary) {
   updatePauseIcon();
 }
 
+function formatTimeMMSS(sec) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  const m = Math.floor(s / 60);
+  const r = String(s % 60).padStart(2, '0');
+  return `${m}:${r}`;
+}
+
+function drawCustomWaveformPreview(song) {
+  if (!previewWaveCanvas || !song) return;
+  const ctx = previewWaveCanvas.getContext('2d');
+  if (!ctx) return;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const cssW = previewWaveCanvas.clientWidth || 320;
+  const cssH = previewWaveCanvas.clientHeight || 58;
+  previewWaveCanvas.width = Math.round(cssW * dpr);
+  previewWaveCanvas.height = Math.round(cssH * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  // Dark gov-monitor background
+  ctx.fillStyle = '#0c2142';
+  ctx.fillRect(0, 0, cssW, cssH);
+
+  // Subtle horizontal midline & vertical quarter grid
+  ctx.strokeStyle = 'rgba(130, 178, 240, 0.16)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(0, cssH * 0.5);
+  ctx.lineTo(cssW, cssH * 0.5);
+  for (let q = 1; q < 4; q++) {
+    const gx = (cssW * q) / 4;
+    ctx.moveTo(gx, 0);
+    ctx.lineTo(gx, cssH);
+  }
+  ctx.stroke();
+
+  const dur = Math.max(1, song.durationSec || 1);
+  const notes = song.notes || [];
+
+  // 1. Background hold highlight regions
+  for (const n of notes) {
+    if (n.type !== 'hold') continue;
+    const x0 = (n.startTime / dur) * cssW;
+    const w = Math.max(2, (n.duration / dur) * cssW);
+    ctx.fillStyle = 'rgba(230, 57, 86, 0.28)';
+    ctx.fillRect(x0, 0, w, cssH);
+  }
+
+  // 2. Waveform peaks
+  const peaks = Array.isArray(song.waveformPeaks) && song.waveformPeaks.length > 0 ? song.waveformPeaks : [];
+  if (peaks.length > 0) {
+    const step = cssW / peaks.length;
+    ctx.fillStyle = 'rgba(155, 212, 255, 0.72)';
+    for (let i = 0; i < peaks.length; i++) {
+      const h = Math.max(2, peaks[i] * (cssH - 14));
+      const x = i * step;
+      ctx.fillRect(x, (cssH - h) * 0.5, Math.max(1.2, step - 0.8), h);
+    }
+  }
+
+  // 3. Foreground generated rhythm bars (crimson holds + golden taps)
+  for (const n of notes) {
+    const x0 = (n.startTime / dur) * cssW;
+    if (n.type === 'hold') {
+      const w = Math.max(2.5, (n.duration / dur) * cssW);
+      ctx.fillStyle = '#e63956';
+      ctx.fillRect(x0, cssH - 11, w, 9);
+      ctx.fillStyle = '#ffd84d';
+      ctx.fillRect(x0, cssH - 12, w, 1.5);
+    } else {
+      ctx.fillStyle = '#ffd84d';
+      ctx.fillRect(x0 - 1, 6, 2.2, cssH - 12);
+      ctx.fillStyle = '#ff4d4f';
+      ctx.fillRect(x0 - 1.5, 4, 3.2, 4);
+    }
+  }
+}
+
+function renderCustomPreview(song) {
+  if (!customPreviewPanel || !song) return;
+  const pack = getPack();
+  previewCustomSong = song;
+  customPreviewPanel.classList.remove('hidden');
+
+  const notes = song.notes || [];
+  const holds = notes.filter((n) => n.type === 'hold').length;
+  const taps = notes.filter((n) => n.type === 'tap').length;
+
+  if (previewSourceBadge) {
+    previewSourceBadge.textContent = song.sourceKind === 'video' ? pack.customBadgeVideo : pack.customBadgeAudio;
+  }
+  if (previewTrackName) previewTrackName.textContent = song.title;
+  if (previewTrackMeta) {
+    previewTrackMeta.textContent = `${song.bpm} BPM · ${formatTimeMMSS(song.durationSec)}`;
+  }
+  if (previewHoldCount) previewHoldCount.textContent = pack.previewHoldFmt(holds);
+  if (previewTapCount) previewTapCount.textContent = pack.previewTapFmt(taps);
+  if (previewSaveHint) {
+    previewSaveHint.textContent = song.persisted === false ? pack.previewSessionOnly : pack.previewSaved;
+  }
+  if (previewDiffLabel) previewDiffLabel.textContent = pack.previewDiffLabel;
+  if (previewTempoLabel) previewTempoLabel.textContent = pack.previewTempoLabel;
+  if (btnStartCustomPreview) btnStartCustomPreview.textContent = pack.previewStartBtn;
+
+  if (previewDiffSeg) {
+    previewDiffSeg.querySelectorAll('.seg-btn').forEach((btn) => {
+      const d = btn.dataset.diff;
+      btn.textContent = (pack.diffMap && pack.diffMap[d]) || d;
+      btn.classList.toggle('is-active', d === song.difficulty);
+    });
+  }
+  if (previewTempoSeg) {
+    const scale = Number(song.tempoScale) || 1;
+    previewTempoSeg.querySelectorAll('.seg-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', Math.abs(Number(btn.dataset.scale) - scale) < 0.05);
+    });
+  }
+
+  requestAnimationFrame(() => drawCustomWaveformPreview(song));
+}
+
+function setImportStatus(text, isError = false) {
+  if (!importStatus) return;
+  if (!text) {
+    importStatus.classList.add('hidden');
+    importStatus.classList.remove('is-error');
+    importStatus.textContent = '';
+    return;
+  }
+  importStatus.textContent = text;
+  importStatus.classList.remove('hidden');
+  importStatus.classList.toggle('is-error', isError);
+}
+
+async function handleImportedFile(file, preferredKind = 'auto') {
+  if (!file) return;
+  const pack = getPack();
+  const isVideo =
+    preferredKind === 'video' ||
+    (file.type && file.type.startsWith('video/')) ||
+    /\.(mp4|mov|m4v|webm|mkv)$/i.test(file.name || '');
+  const sourceKind = isVideo ? 'video' : 'audio';
+
+  setImportStatus(pack.importParsing, false);
+  // Yield one frame so the status banner paints cleanly before decodeAudioData
+  await new Promise((r) => requestAnimationFrame(r));
+
+  try {
+    const buffer = await audio.decodeAudioFile(file);
+    const customSong = generateChartFromAudioBuffer(buffer, file.name, {
+      difficulty: importDifficulty ? importDifficulty.value : '中',
+      tempoScale: 1,
+      sourceKind,
+      sourceBlob: file
+    });
+    const persisted = await saveCustomTrack(customSong, file);
+    customSong.persisted = persisted;
+
+    songs.unshift(customSong);
+    selectSong(customSong, false);
+    setImportStatus('', false);
+    renderCustomPreview(customSong);
+  } catch (err) {
+    console.error('Audio/Video decode error:', err);
+    setImportStatus(pack.importFail, true);
+  }
+}
+
+async function regeneratePreviewSong({ difficulty, tempoScale }) {
+  if (!previewCustomSong) return;
+  const pack = getPack();
+  const nextDiff = difficulty || previewCustomSong.difficulty || '中';
+  const nextScale = tempoScale || previewCustomSong.tempoScale || 1;
+
+  try {
+    if (!previewCustomSong.audioBuffer) {
+      setImportStatus(pack.importParsing, false);
+      await audio.ensureSongLoaded(previewCustomSong);
+      setImportStatus('', false);
+    }
+    if (!previewCustomSong.audioBuffer) return;
+
+    const updated = generateChartFromAudioBuffer(previewCustomSong.audioBuffer, previewCustomSong.title, {
+      difficulty: nextDiff,
+      tempoScale: nextScale,
+      sourceKind: previewCustomSong.sourceKind,
+      existingId: previewCustomSong.id,
+      createdAt: previewCustomSong.createdAt,
+      sourceBlob: previewCustomSong.sourceBlob
+    });
+    updated.persisted = await saveCustomTrack(updated, updated.sourceBlob);
+
+    const idx = songs.findIndex((s) => s.id === updated.id);
+    if (idx >= 0) {
+      songs[idx] = updated;
+    }
+    if (currentSong && currentSong.id === updated.id) {
+      selectSong(updated, false);
+    } else {
+      renderSongList();
+    }
+    renderCustomPreview(updated);
+  } catch (err) {
+    console.error('Regenerate chart error:', err);
+    setImportStatus(pack.importFail, true);
+  }
+}
+
 function renderSongList() {
   const pack = getPack();
   songListEl.innerHTML = '';
   for (const song of songs) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `song-item${song.id === currentSong.id ? ' active' : ''}`;
+    const item = document.createElement('div');
+    item.setAttribute('role', 'button');
+    item.tabIndex = 0;
+    item.className = `song-item${song.id === currentSong.id ? ' active' : ''}`;
 
-    const mins = Math.floor(song.durationSec / 60);
-    const secs = Math.floor(song.durationSec % 60).toString().padStart(2, '0');
     const best = engine.stats.bestScores[song.id];
     const disp = getSongDisplay(song);
     const bestTxt = best ? pack.bestFmt(best) : '';
+    const badgeHtml = song.isCustom
+      ? `<span class="custom-badge">${song.sourceKind === 'video' ? pack.customBadgeVideo : pack.customBadgeAudio}</span>`
+      : '';
+    const customActionsHtml = song.isCustom
+      ? `<div class="song-item-actions">
+           <button type="button" class="song-mini-btn" data-act="tune">${pack.btnTune}</button>
+           <button type="button" class="song-mini-btn danger" data-act="delete">${pack.btnDelete}</button>
+         </div>`
+      : '';
 
-    btn.innerHTML = `
+    item.innerHTML = `
       <div class="song-item-top">
-        <span class="song-item-title">${disp.title}</span>
+        <div class="song-item-title-wrap">
+          ${badgeHtml}
+          <span class="song-item-title">${disp.title}</span>
+        </div>
         <div class="song-item-meta">
           <span>${song.bpm} BPM</span>
-          <span>${mins}:${secs}</span>
+          <span>${formatTimeMMSS(song.durationSec)}</span>
           <span class="diff-chip">${disp.difficulty}</span>
         </div>
       </div>
-      <div class="song-item-desc">${disp.desc}${bestTxt}</div>
+      <div class="song-item-bottom">
+        <div class="song-item-desc">${disp.desc}${bestTxt}</div>
+        ${customActionsHtml}
+      </div>
     `;
 
-    btn.addEventListener('click', () => {
+    const activateSong = () => {
       selectSong(song, false);
       hideAllModals();
+    };
+
+    item.addEventListener('click', (e) => {
+      const actBtn = e.target.closest('button[data-act]');
+      if (actBtn) {
+        e.stopPropagation();
+        const act = actBtn.dataset.act;
+        if (act === 'tune') {
+          selectSong(song, false);
+          renderCustomPreview(song);
+          if (customImportBox) customImportBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else if (act === 'delete') {
+          deleteCustomTrack(song.id);
+          const idx = songs.findIndex((s) => s.id === song.id);
+          if (idx >= 0) songs.splice(idx, 1);
+          if (previewCustomSong && previewCustomSong.id === song.id) {
+            previewCustomSong = null;
+            if (customPreviewPanel) customPreviewPanel.classList.add('hidden');
+          }
+          if (currentSong && currentSong.id === song.id) {
+            selectSong(songs[0], false);
+          } else {
+            renderSongList();
+          }
+        }
+        return;
+      }
+      activateSong();
     });
-    songListEl.appendChild(btn);
+
+    item.addEventListener('keydown', (e) => {
+      if (e.code === 'Enter' || e.code === 'Space') {
+        e.preventDefault();
+        activateSong();
+      }
+    });
+
+    songListEl.appendChild(item);
   }
 }
 
@@ -934,16 +1222,29 @@ if (btnCloseInfo) {
 
 btnStartCta.addEventListener('click', () => startRun());
 
-btnSongs.addEventListener('click', () => {
+function openSongModal(focusImport = false) {
   if (engine.state === 'playing') {
     engine.pause();
     audio.pause();
     updatePauseIcon();
   }
+  setImportStatus('', false);
   renderSongList();
+  if (currentSong && currentSong.isCustom) {
+    renderCustomPreview(currentSong);
+  }
   songModal.classList.remove('hidden');
   songModal.setAttribute('aria-hidden', 'false');
-});
+  if (focusImport && customImportBox) {
+    requestAnimationFrame(() => {
+      customImportBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+}
+
+btnSongs.addEventListener('click', () => openSongModal(false));
+if (btnFooterImport) btnFooterImport.addEventListener('click', () => openSongModal(true));
+if (zoneSongLine) zoneSongLine.addEventListener('click', () => openSongModal(false));
 
 btnCloseSongs.addEventListener('click', () => {
   songModal.classList.add('hidden');
@@ -1002,26 +1303,62 @@ btnResultSongs.addEventListener('click', () => {
 
 audioFileInput.addEventListener('change', async (e) => {
   const file = e.target.files && e.target.files[0];
+  audioFileInput.value = '';
   if (!file) return;
-
-  importBtnLabel.textContent = 'Parsing audio & generating chart...';
-  try {
-    const buffer = await audio.decodeAudioFile(file);
-    const customSong = generateChartFromAudioBuffer(buffer, file.name, importDifficulty.value);
-    songs.unshift(customSong);
-    selectSong(customSong, true);
-  } catch (err) {
-    console.error('Audio decode error:', err);
-    importBtnLabel.textContent = 'Decode failed (MP3 / WAV / OGG)';
-    setTimeout(() => {
-      importBtnLabel.textContent = getPack().importBtn;
-    }, 2400);
-    return;
-  } finally {
-    audioFileInput.value = '';
-  }
-  importBtnLabel.textContent = getPack().importBtn;
+  await handleImportedFile(file, 'audio');
 });
+
+if (videoFileInput) {
+  videoFileInput.addEventListener('change', async (e) => {
+    const file = e.target.files && e.target.files[0];
+    videoFileInput.value = '';
+    if (!file) return;
+    await handleImportedFile(file, 'video');
+  });
+}
+
+if (customImportBox) {
+  customImportBox.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    customImportBox.classList.add('is-dragover');
+  });
+  customImportBox.addEventListener('dragleave', () => {
+    customImportBox.classList.remove('is-dragover');
+  });
+  customImportBox.addEventListener('drop', async (e) => {
+    e.preventDefault();
+    customImportBox.classList.remove('is-dragover');
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) {
+      await handleImportedFile(file, 'auto');
+    }
+  });
+}
+
+if (previewDiffSeg) {
+  previewDiffSeg.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-diff]');
+    if (!btn) return;
+    regeneratePreviewSong({ difficulty: btn.dataset.diff });
+  });
+}
+
+if (previewTempoSeg) {
+  previewTempoSeg.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-scale]');
+    if (!btn) return;
+    regeneratePreviewSong({ tempoScale: Number(btn.dataset.scale) });
+  });
+}
+
+if (btnStartCustomPreview) {
+  btnStartCustomPreview.addEventListener('click', () => {
+    if (previewCustomSong && currentSong.id !== previewCustomSong.id) {
+      selectSong(previewCustomSong, false);
+    }
+    startRun();
+  });
+}
 
 // ==================== RESIZE & MAIN LOOP ====================
 
@@ -1086,8 +1423,19 @@ syncCameraUI();
 applyDisplayLanguage('zh');
 selectSong(currentSong, false);
 loadSavedYbjcCharts(songs).then((ok) => {
-  if (ok && engine.state === 'idle') {
+  if (ok && engine.state === 'idle' && !currentSong.isCustom) {
     selectSong(currentSong, false);
+  }
+});
+loadAllCustomTracks().then((savedCustom) => {
+  if (savedCustom && savedCustom.length > 0) {
+    // Prepend persisted local tracks while keeping current built-in track active on first open
+    for (let i = savedCustom.length - 1; i >= 0; i--) {
+      if (!songs.some((s) => s.id === savedCustom[i].id)) {
+        songs.unshift(savedCustom[i]);
+      }
+    }
+    renderSongList();
   }
 });
 tryAutoCameraOnLoad();

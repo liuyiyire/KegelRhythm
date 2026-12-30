@@ -66,10 +66,24 @@ export class AudioEngine {
     return this.ctx;
   }
 
-  async decodeAudioFile(file) {
+  async decodeAudioFile(fileOrBlob) {
     const ctx = this.ensureContext();
-    const arrayBuffer = await file.arrayBuffer();
-    return await ctx.decodeAudioData(arrayBuffer);
+    const arrayBuffer = await fileOrBlob.arrayBuffer();
+    if (!arrayBuffer || arrayBuffer.byteLength === 0) {
+      throw new Error('Empty audio file');
+    }
+    // Slice before decoding so Safari/WebKit callback/promise compatibility never hits detached buffers
+    return await new Promise((resolve, reject) => {
+      const copy = arrayBuffer.slice(0);
+      const res = ctx.decodeAudioData(
+        copy,
+        (decoded) => resolve(decoded),
+        (err) => reject(err || new Error('Unsupported audio/video codec'))
+      );
+      if (res && typeof res.then === 'function') {
+        res.then(resolve, reject);
+      }
+    });
   }
 
   async loadAudioUrl(url) {
@@ -87,7 +101,15 @@ export class AudioEngine {
   }
 
   async ensureSongLoaded(song) {
-    if (!song || song.audioBuffer || !song.audioUrl) return song;
+    if (!song || song.audioBuffer) return song;
+    if (song.sourceBlob) {
+      song.audioBuffer = await this.decodeAudioFile(song.sourceBlob);
+      if (!song.durationSec && song.audioBuffer) {
+        song.durationSec = song.audioBuffer.duration;
+      }
+      return song;
+    }
+    if (!song.audioUrl) return song;
     song.audioBuffer = await this.loadAudioUrl(song.audioUrl);
     if (!song.durationSec && song.audioBuffer) {
       song.durationSec = song.audioBuffer.duration;
